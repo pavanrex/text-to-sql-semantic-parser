@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: .
+    environment:
+      TEXT_TO_SQL_OLLAMA_BASE_URL: "${QUERY_STUDIO_OLLAMA_URL:-http://host.docker.internal:11434}"
+      TEXT_TO_SQL_OLLAMA_MODEL: "${TEXT_TO_SQL_OLLAMA_MODEL:-phi3}"
+      TEXT_TO_SQL_CORS_ORIGINS: "http://127.0.0.1:${QUERY_STUDIO_PORT:-8080},http://localhost:${QUERY_STUDIO_PORT:-8080}"
+      TEXT_TO_SQL_CONNECT_TIMEOUT_SECONDS: "${TEXT_TO_SQL_CONNECT_TIMEOUT_SECONDS:-3}"
+      TEXT_TO_SQL_READ_TIMEOUT_SECONDS: "${TEXT_TO_SQL_READ_TIMEOUT_SECONDS:-90}"
+      TEXT_TO_SQL_TIMEOUT_SECONDS: "${TEXT_TO_SQL_TIMEOUT_SECONDS:-3}"
+      TEXT_TO_SQL_MAX_ROWS: "${TEXT_TO_SQL_MAX_ROWS:-200}"
+      TEXT_TO_SQL_MAX_SQL_BYTES: "${TEXT_TO_SQL_MAX_SQL_BYTES:-16384}"
+      TEXT_TO_SQL_MAX_RESULT_BYTES: "${TEXT_TO_SQL_MAX_RESULT_BYTES:-524288}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 220s
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${QUERY_STUDIO_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 220s

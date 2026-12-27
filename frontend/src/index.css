@@ -1,3 +1,145 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    @apply bg-[#f6f8fc] text-sm text-slate-900 antialiased;
+  }
+
+  button, summary { @apply select-none; }
+  button:disabled { @apply cursor-not-allowed; }
+  svg { @apply shrink-0; stroke-width: 1.8; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-600; }
+  input::placeholder, textarea::placeholder { @apply text-slate-500; }
+  h1 { @apply text-[26px] font-semibold leading-tight tracking-[-0.035em]; }
+}
+
+@layer components {
+  .app-shell { @apply flex min-h-dvh flex-col; }
+  .topbar {
+    @apply flex min-h-[68px] flex-wrap items-center justify-between gap-x-4 border-b border-slate-200 bg-white px-6;
+  }
+  .brand { @apply text-xl font-bold tracking-[-0.04em]; }
+  .statusline { @apply flex items-center gap-6 text-[13px] font-medium text-slate-600; }
+  .dot { @apply h-[7px] w-[7px] rounded-full ring-[3px]; }
+  .online { @apply bg-emerald-500 ring-emerald-50; }
+  .offline { @apply bg-red-500 ring-red-50; }
+  .pending { @apply bg-slate-400 ring-slate-100; }
+  .connection-error { @apply border-b border-amber-200 bg-amber-50 px-6 py-3 text-center text-amber-950; }
+  .workspace { @apply flex flex-1; }
+  .schema-desktop {
+    @apply sticky top-0 hidden w-[278px] shrink-0 border-r border-slate-200 bg-white md:block xl:w-[296px];
+    height: calc(100dvh - 68px);
+  }
+  .drawer {
+    @apply m-0 h-dvh max-h-none w-[330px] max-w-[94vw] backdrop:bg-slate-900/30;
+  }
+  .schema-row {
+    @apply flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 font-medium text-slate-700 hover:bg-slate-50;
+  }
+  .schema-row svg { @apply text-slate-500; }
+  .schema-row.active { @apply bg-blue-50 text-blue-700; }
+  .schema-row.active svg { @apply text-blue-600; }
+
+  main { @apply min-w-0 flex-1 px-6 py-8 lg:px-10 xl:px-12; }
+  .content { @apply mx-auto flex max-w-[1100px] flex-col gap-5; }
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+  .icon-button {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500
+      enabled:hover:bg-slate-100 enabled:hover:text-slate-900;
+  }
+  .link { @apply font-medium text-blue-700 hover:underline; }
+  .primary, .secondary, .sql-copy, .examples button {
+    @apply inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium;
+  }
+  .primary {
+    @apply h-10 bg-[#245ce6] px-5 text-sm font-semibold text-white shadow-sm enabled:hover:bg-blue-700 disabled:bg-[#5277c7];
+  }
+  .secondary {
+    @apply h-9 border border-slate-200 bg-white px-3 text-[13px] text-slate-700 shadow-sm
+      enabled:hover:border-slate-300 enabled:hover:bg-slate-50 disabled:text-slate-500 disabled:shadow-none;
+  }
+  .composer { @apply px-5 pb-4 pt-5 focus-within:border-blue-400 focus-within:ring-[3px] focus-within:ring-blue-100; }
+  .composer textarea {
+    @apply my-3 block min-h-[56px] w-full resize-y bg-transparent text-base leading-6 outline-none;
+  }
+  .shortcut { @apply flex items-center gap-1 text-xs text-slate-500; }
+  kbd { @apply rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] text-slate-600 last:mr-1; }
+  .examples { @apply mt-3.5 flex flex-wrap items-center gap-2; }
+  .examples button {
+    @apply gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600
+      enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:opacity-60;
+  }
+  .examples svg { @apply text-blue-600; }
+  .sql-panel { @apply overflow-hidden rounded-xl border border-[#243048] bg-[#141f35] text-slate-100 shadow-sm; }
+  .sql-copy { @apply rounded-md px-2 py-1.5 text-xs text-slate-300 enabled:hover:bg-white/10; }
+  .sql-body { @apply max-h-72 overflow-auto pb-5 pt-1 font-mono text-sm leading-6; }
+  .sql-body > div { @apply flex pr-5; }
+  .sql-body code { @apply min-w-0 whitespace-pre-wrap break-words; overflow-wrap: anywhere; }
+  .line-no { @apply mr-4 w-12 shrink-0 select-none border-r border-slate-700 pr-3 text-right text-slate-400; }
+  .metrics { @apply mt-3 px-1 text-xs text-slate-600; }
+  .metrics summary { @apply flex cursor-pointer list-none flex-wrap items-center gap-x-5 gap-y-2; }
+  .metrics summary::-webkit-details-marker { display: none; }
+  .metrics[open] summary > span:last-child svg { @apply rotate-180; }
+  .metrics dl { @apply mt-3 grid grid-cols-2 gap-3 rounded-lg border border-slate-200 bg-white p-4 lg:grid-cols-5; }
+  .metrics dd { @apply mt-1 break-words font-medium text-slate-900; }
+  .result-title { @apply flex min-h-14 items-center gap-2 px-5 py-3; }
+  .row-badge { @apply rounded-md bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700; }
+  .empty-state { @apply flex min-h-[218px] flex-col items-center justify-center border-t border-slate-100 p-6 text-center; }
+  .empty-state h3 { @apply mt-2 text-[15px] font-semibold; }
+  .empty-state p { @apply mt-1.5 text-[13px] text-slate-500; }
+  .table-scroll { @apply max-h-[55vh] overflow-auto text-[13px] outline-offset-[-3px]; }
+  table { @apply w-full border-separate border-spacing-0 text-left tabular-nums; }
+  th, td { @apply min-w-[8rem] max-w-[36rem] border-t border-slate-100 px-4 py-3 align-top; }
+  thead th { @apply sticky top-0 border-y border-slate-200 bg-slate-50 py-2.5 font-semibold text-slate-600; overflow-wrap: anywhere; }
+  tr th:first-child { @apply w-14 min-w-12 text-center font-normal text-slate-500; }
+  tbody tr:first-child > * { @apply border-t-0; }
+  td { @apply whitespace-pre-wrap text-slate-800; overflow-wrap: anywhere; }
+  tbody tr:hover { @apply bg-blue-50/50; }
+  .null { @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-500; }
+  .notice { @apply flex items-start justify-center gap-2 text-xs leading-5 text-slate-500; }
+  .notice svg { @apply mt-0.5; }
+  .feedback { @apply flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-5 text-rose-900; }
+  .feedback.clarify { @apply border-blue-200 bg-blue-50 text-blue-950; }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .schema-desktop { @apply w-[246px]; }
+    .examples > span { @apply w-full; }
+    .shortcut { @apply hidden; }
+  }
+
+  @media (max-width: 767px) {
+    .topbar { @apply min-h-0 gap-y-2 px-4 py-3; }
+    .statusline { @apply gap-4 text-xs; }
+    .brand { @apply text-lg; }
+    .topbar img { @apply h-7 w-7; }
+    main { @apply px-4 py-5; }
+    .content { @apply gap-4; }
+    h1 { @apply text-xl; }
+    .shortcut { @apply mr-auto; }
+    .composer { @apply p-4; }
+    .composer textarea { @apply min-h-20; }
+    .result-title { @apply px-3; }
+    .examples { @apply gap-1.5; }
+    .examples > span { @apply w-full; }
+    .examples button { @apply px-2.5; }
+    .sql-body { @apply text-xs leading-5; }
+    .line-no { @apply mr-3 w-9 pr-2; }
+    .metrics summary { @apply gap-x-3; }
+    .secondary { @apply gap-1.5 px-2.5 text-xs; }
+    .empty-state { @apply min-h-[190px]; }
+  }
+  @media (max-width: 500px) {
+    .statusline { @apply w-full gap-5 pl-1; }
+    .statusline button { @apply ml-auto; }
+    .metrics summary { @apply grid grid-cols-[auto_1fr_auto]; }
+    .metrics summary > span:last-child { @apply col-start-3 row-start-1; }
+  }
+  @media (max-width: 370px) {
+    .shortcut { @apply hidden; }
+    h1 { @apply text-base; }
+    main { @apply px-2; }
+  }
+}

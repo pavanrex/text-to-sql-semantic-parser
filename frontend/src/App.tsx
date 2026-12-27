@@ -1,77 +1,140 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import {
+  ChartColumn, Filter, LoaderCircle, PanelLeftOpen, Play, Plus, ShoppingBag, Sparkles, Users,
+} from 'lucide-react'
+import { api } from './api'
+import { Header } from './Connection'
+import { useConnection } from './useConnection'
+import { SchemaExplorer } from './SchemaExplorer'
+import { Output, type Run } from './Output'
 
-function App() {
-  const [query, setQuery] = useState("");
-  const [generatedSql, setGeneratedSql] = useState("");
-  const [results, setResults] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+const examples = [
+  { name: 'First customers', icon: Users, question: 'List the id, name and country of the first three customers ordered by id.' },
+  { name: 'Products over $400', icon: Filter, question: 'Show the names and prices of products priced above 400 dollars.' },
+  { name: 'Orders by status', icon: ChartColumn, question: 'Show each order status and the number of orders in it, sorted by status.' },
+  { name: 'Product category', icon: ShoppingBag, question: 'Show the product name and category name for the product named Laptop.' },
+]
 
-  const handleGenerate = async () => {
-    if (!query.trim()) return;
-
-    setLoading(true);
-
-    try {
-      const response = await fetch("http://127.0.0.1:8000/query", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          query: query,
-        }),
-      });
-
-      const data = await response.json();
-
-      setGeneratedSql(data.generated_sql);
-      setResults(data.results);
-    } catch (error) {
-      console.error(error);
-      alert("Failed to connect to backend.");
-    }
-
-    setLoading(false);
-  };
-
-  return (
-    <div className="min-h-screen bg-slate-950 text-white p-8 flex items-center justify-center">
-      <div className="w-full max-w-4xl bg-slate-900 rounded-3xl shadow-2xl p-8 border border-slate-800">
-        <h1 className="text-3xl font-bold mb-2">Text-to-SQL Semantic Parser</h1>
-        <p className="text-slate-400 mb-6">Natural language to SQL demo interface</p>
-
-        <textarea
-          className="w-full h-32 rounded-2xl bg-slate-800 border border-slate-700 p-4 text-white outline-none"
-          placeholder="Ask a question like: Show all users from USA"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-
-        <button
-          onClick={handleGenerate}
-          className="mt-4 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 font-medium transition"
-        >
-          {loading ? "Generating..." : "Generate SQL"}
-        </button>
-
-        <div className="grid md:grid-cols-2 gap-6 mt-8">
-          <div className="bg-slate-800 rounded-2xl p-4 border border-slate-700">
-            <h2 className="font-semibold mb-3">Generated SQL</h2>
-            <pre className="text-sm text-green-400 whitespace-pre-wrap">
-              {generatedSql || "Generated SQL will appear here"}
-            </pre>
-          </div>
-
-          <div className="bg-slate-800 rounded-2xl p-4 border border-slate-700">
-            <h2 className="font-semibold mb-3">Results</h2>
-            <pre className="text-sm text-slate-300 whitespace-pre-wrap">
-              {results.length ? JSON.stringify(results, null, 2) : "Results will appear here"}
-            </pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+const desktop = window.matchMedia('(min-width: 768px)')
+function onLayoutChange(notify: () => void) {
+  desktop.addEventListener('change', notify)
+  return () => desktop.removeEventListener('change', notify)
 }
 
-export default App;
+export default function App() {
+  const { connection, refresh } = useConnection()
+  const wide = useSyncExternalStore(onLayoutChange, () => desktop.matches)
+  const [collapsed, setCollapsed] = useState(false)
+  const drawer = useRef<HTMLDialogElement>(null)
+  const [question, setQuestion] = useState('')
+  const [run, setRun] = useState<Run>({ state: 'idle' })
+  const input = useRef<HTMLTextAreaElement>(null)
+  const active = useRef<AbortController | null>(null)
+  const busy = run.state === 'loading'
+  const ready = connection?.ready.data?.status === 'ready' && !!connection.health.data
+  const schema = { schema: connection?.schema, retry: refresh }
+
+  useEffect(() => () => active.current?.abort(), [])
+
+  function edit() {
+    input.current?.focus()
+    input.current?.setSelectionRange(question.length, question.length)
+  }
+
+  function startDraft(value: string) {
+    const previous = active.current
+    active.current = null
+    previous?.abort()
+    setRun({ state: previous ? 'stopped' : 'idle' })
+    setQuestion(value)
+    input.current?.focus()
+  }
+
+  async function submit() {
+    const submitted = question.trim()
+    if (active.current || !submitted || !ready) return
+    const controller = new AbortController()
+    active.current = controller
+    setQuestion(submitted)
+    setRun({ state: 'loading' })
+    const result = await api.query(submitted, controller.signal)
+    // A reset, unmount or subsequent run invalidates this response, even if
+    // the fetch implementation completed despite our abort.
+    if (controller !== active.current || controller.signal.aborted) return
+    active.current = null
+    setRun(result.error
+      ? { state: 'failed', problem: result.error }
+      : { state: 'success', answer: result.data })
+  }
+
+  return (
+    <div className="app-shell">
+      <Header connection={connection} refresh={refresh} />
+      <div className="workspace">
+        {wide && !collapsed && <aside className="schema-desktop">
+          <SchemaExplorer {...schema} close={() => setCollapsed(true)} />
+        </aside>}
+        {!wide && <dialog ref={drawer} aria-label="Database schema" className="drawer">
+          <SchemaExplorer {...schema} close={() => drawer.current?.close()} />
+        </dialog>}
+        <main>
+          <div className="content">
+            <div className="flex items-center gap-3">
+              {(!wide || collapsed) && <button className="icon-button" aria-label="Open schema"
+                onClick={() => {
+                  if (wide) setCollapsed(false)
+                  else drawer.current?.showModal()
+                }}><PanelLeftOpen size={19} /></button>}
+              <h1 className="flex-1">Query workspace</h1>
+              <button type="button" className="secondary" onClick={() => startDraft('')}>
+                <Plus size={16} /> New query
+              </button>
+            </div>
+
+            <div>
+              <form className="card composer" onSubmit={event => { event.preventDefault(); void submit() }}>
+                <label className="flex items-center gap-2 font-semibold" htmlFor="question">
+                  <Sparkles size={18} className="text-blue-600" /> Your question
+                </label>
+                <textarea ref={input} id="question" rows={2} readOnly={busy} value={question}
+                  aria-keyshortcuts="Control+Enter Meta+Enter"
+                  placeholder="Ask a question about your data in plain English…"
+                  onChange={event => {
+                    setQuestion(event.target.value)
+                    if (run.state === 'success') setRun({ state: 'idle' })
+                  }}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.nativeEvent.isComposing) {
+                      event.preventDefault()
+                      void submit()
+                    }
+                  }} />
+                <div className="flex flex-wrap items-center justify-end gap-3">
+                  {busy ? <button type="button" className="link mr-auto" onClick={() => startDraft(question)}>
+                    Stop waiting
+                  </button> : !ready ? <span className="mr-auto text-xs text-slate-500">
+                    {connection ? 'Check the connection to run queries.' : 'Checking readiness…'}
+                  </span> : <span className="shortcut">
+                    <kbd>{/mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'}</kbd><kbd>Enter</kbd> to run
+                  </span>}
+                  <button className="primary" type="submit" disabled={busy || !ready || !question.trim()}>
+                    {busy ? <LoaderCircle className="motion-safe:animate-spin" size={16} /> : <Play fill="currentColor" size={14} />}
+                    {busy ? 'Running…' : 'Run query'}
+                  </button>
+                </div>
+              </form>
+              <div className="examples">
+                <span className="mr-1 text-[13px] font-medium text-slate-500">Try an example</span>
+                {examples.map(({ icon: Icon, name, question: sample }) =>
+                  <button key={name} disabled={busy} title={sample} type="button" onClick={() => startDraft(sample)}>
+                    <Icon size={14} /> {name}
+                  </button>)}
+              </div>
+            </div>
+            <Output run={run} edit={edit} />
+          </div>
+        </main>
+      </div>
+    </div>
+  )
+}

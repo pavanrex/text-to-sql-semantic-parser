@@ -1,0 +1,12 @@
+# Only the runtime, initializer and schema enter the backend build context.
+**
+!requirements.txt
+!app/
+app/**
+!app/**/*.py
+!data/
+data/**
+!data/__init__.py
+!data/schema.sql
+!data/seed.py
+!data/setup_db.py

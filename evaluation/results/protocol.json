@@ -1,0 +1,92 @@
+{
+  "protocol": {
+    "freeze_sha256": "966c6cc188adf52f0d78f664e2a1b687e4e676c5959fd41ed5f58f7dff830b08",
+    "model": {
+      "ollama": "0.40.26",
+      "name": "phi3:latest",
+      "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9",
+      "quantization": "Q4_0"
+    },
+    "settings": {
+      "ollama_base_url": "http://127.0.0.1:11434",
+      "model": "phi3",
+      "connect_timeout": 3.0,
+      "read_timeout": 45,
+      "max_question_length": 2000,
+      "max_concurrent_generations": 1,
+      "cors_origins": [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+      ],
+      "log_level": "INFO",
+      "limits": {
+        "max_rows": 200,
+        "timeout_seconds": 3.0,
+        "max_sql_bytes": 16384,
+        "max_result_bytes": 524288
+      }
+    },
+    "python": "3.12.2",
+    "sqlite": "3.43.1",
+    "sqlglot": "30.41.0",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "logical_cpus": 16,
+    "order_seed": 82026,
+    "warmup": {
+      "model": "phi3",
+      "prompt": "Return the word ready.",
+      "stream": false,
+      "options": {
+        "num_predict": 8,
+        "temperature": 0,
+        "seed": 42
+      }
+    },
+    "strategies": {
+      "baseline-v1": {
+        "format": "text",
+        "options": null,
+        "attempt_limit": 1
+      },
+      "sqlite-v5": {
+        "format": "json_schema",
+        "attempt_limit": 2,
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_predict": 256
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "started_utc": "2026-12-26T23:31:21+00:00",
+      "selected": "all",
+      "strategies": [
+        "baseline-v1",
+        "sqlite-v5"
+      ],
+      "runtime": {
+        "context_length": 4096,
+        "size_vram": 0,
+        "size": 3872181452
+      }
+    },
+    {
+      "started_utc": "2026-12-26T23:32:46+00:00",
+      "selected": "all",
+      "strategies": [
+        "baseline-v1",
+        "sqlite-v5"
+      ],
+      "runtime": {
+        "context_length": 4096,
+        "size_vram": 0,
+        "size": 3872181452
+      },
+      "finished_utc": "2026-12-27T00:59:33+00:00"
+    }
+  ]
+}

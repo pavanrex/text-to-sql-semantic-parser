@@ -1,0 +1,716 @@
+[
+  {
+    "id": "B01",
+    "category": "basic retrieval",
+    "difficulty": "easy",
+    "question": "Give me the category names in our catalog, in any order.",
+    "expected": "sql",
+    "sql": "SELECT name FROM categories",
+    "columns": [
+      "category_name"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "category_name. Unordered multiset. Exact values."
+  },
+  {
+    "id": "B02",
+    "category": "basic retrieval",
+    "difficulty": "easy",
+    "question": "For order 237, retrieve its order date and current status.",
+    "expected": "sql",
+    "sql": "SELECT date,status FROM orders WHERE id=237",
+    "columns": [
+      "date",
+      "status"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "date then status. Unordered multiset. Exact values."
+  },
+  {
+    "id": "B03",
+    "category": "basic retrieval",
+    "difficulty": "easy",
+    "question": "What different countries appear in our customer records? One row per country is enough.",
+    "expected": "sql",
+    "sql": "SELECT DISTINCT country FROM users",
+    "columns": [
+      "country"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "country. Unordered multiset. Exact values."
+  },
+  {
+    "id": "B04",
+    "category": "basic retrieval",
+    "difficulty": "easy",
+    "question": "Look up the category ID and list price in cents for the product called Rain Jacket.",
+    "expected": "sql",
+    "sql": "SELECT category_id,price_cents FROM products WHERE name='Rain Jacket'",
+    "columns": [
+      "category_id",
+      "price_cents"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "category_id then price_cents. Unordered multiset. Exact values."
+  },
+  {
+    "id": "B05",
+    "category": "basic retrieval",
+    "difficulty": "easy",
+    "question": "Pull the product ID and quantity for every line on order 17.",
+    "expected": "sql",
+    "sql": "SELECT product_id,quantity FROM order_items WHERE order_id=17",
+    "columns": [
+      "product_id",
+      "quantity"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "product_id then quantity. Unordered multiset. Exact values."
+  },
+  {
+    "id": "F01",
+    "category": "filtering and sorting",
+    "difficulty": "easy",
+    "question": "Which product names contain the word Mouse or the word Brush? Alphabetize the names.",
+    "expected": "sql",
+    "sql": "SELECT name FROM products WHERE ' ' || name || ' ' LIKE '% Mouse %' OR ' ' || name || ' ' LIKE '% Brush %' ORDER BY name",
+    "columns": [
+      "name"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "name. Requested sequence. Exact values."
+  },
+  {
+    "id": "F02",
+    "category": "filtering and sorting",
+    "difficulty": "easy",
+    "question": "Among orders marked cancelled, show the five largest by value. Give order ID and amount in cents, largest first, then lowest ID for ties.",
+    "expected": "sql",
+    "sql": "SELECT id,amount_cents FROM orders WHERE status='cancelled' ORDER BY amount_cents DESC,id LIMIT 5",
+    "columns": [
+      "order_id",
+      "amount_cents"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "order_id then amount_cents. Requested sequence. Exact values."
+  },
+  {
+    "id": "F03",
+    "category": "filtering and sorting",
+    "difficulty": "easy",
+    "question": "Find the customer IDs registered in Portugal. Return only the IDs.",
+    "expected": "sql",
+    "sql": "SELECT id FROM users WHERE country='Portugal'",
+    "columns": [
+      "user_id"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "user_id. Unordered multiset. Empty when no such country. Exact values."
+  },
+  {
+    "id": "F04",
+    "category": "filtering and sorting",
+    "difficulty": "easy",
+    "question": "Give me the names of customers whose last name is Wilson. Sort alphabetically.",
+    "expected": "sql",
+    "sql": "SELECT name FROM users WHERE name LIKE '% Wilson' ORDER BY name",
+    "columns": [
+      "name"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "name. Requested sequence. Exact values."
+  },
+  {
+    "id": "F05",
+    "category": "filtering and sorting",
+    "difficulty": "easy",
+    "question": "Within category 2, which products cost from 10 through 30 dollars inclusive? Return the names from cheapest to priciest, using product ID ascending for ties.",
+    "expected": "sql",
+    "sql": "SELECT name FROM products WHERE category_id=2 AND price BETWEEN 10 AND 30 ORDER BY price,id",
+    "columns": [
+      "name"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "name. Requested sequence. Exact values."
+  },
+  {
+    "id": "F06",
+    "category": "filtering and sorting",
+    "difficulty": "easy",
+    "question": "I need every order ID that is either pending or shipped, in descending ID order.",
+    "expected": "sql",
+    "sql": "SELECT id FROM orders WHERE status IN ('pending','shipped') ORDER BY id DESC",
+    "columns": [
+      "order_id"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "order_id. Requested sequence. Exact values."
+  },
+  {
+    "id": "F07",
+    "category": "filtering and sorting",
+    "difficulty": "easy",
+    "question": "Return order ID and quantity on lines for product 3 where at least three units were bought. Sort by order ID ascending.",
+    "expected": "sql",
+    "sql": "SELECT order_id,quantity FROM order_items WHERE product_id=3 AND quantity>=3 ORDER BY order_id",
+    "columns": [
+      "order_id",
+      "quantity"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "order_id then quantity. Requested sequence. Exact values."
+  },
+  {
+    "id": "A01",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "What are the minimum and maximum catalog prices in cents, in that order?",
+    "expected": "sql",
+    "sql": "SELECT MIN(price_cents),MAX(price_cents) FROM products",
+    "columns": [
+      "min_cents",
+      "max_cents"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "min_cents then max_cents. Unordered multiset. Exact values."
+  },
+  {
+    "id": "A02",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "For each country with at least ten customers, give the country and customer count. Order by count descending and then country alphabetically.",
+    "expected": "sql",
+    "sql": "SELECT country,COUNT(*) FROM users GROUP BY country HAVING COUNT(*)>=10 ORDER BY COUNT(*) DESC,country",
+    "columns": [
+      "country",
+      "customer_count"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "country then customer_count. Requested sequence. Exact values."
+  },
+  {
+    "id": "A03",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "How many distinct customers have at least one refunded order?",
+    "expected": "sql",
+    "sql": "SELECT COUNT(DISTINCT user_id) FROM orders WHERE status='refunded'",
+    "columns": [
+      "customer_count"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "customer_count. Unordered multiset. Exact values."
+  },
+  {
+    "id": "A04",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "Give the average value of a shipped order in dollars rounded to two decimal places.",
+    "expected": "sql",
+    "sql": "SELECT ROUND(AVG(amount_cents)/100.0,2) FROM orders WHERE status='shipped'",
+    "columns": [
+      "average_usd"
+    ],
+    "ordered": false,
+    "precision": {
+      "average_usd": 2
+    },
+    "semantics": "average_usd. Unordered multiset. Rounded to two decimals."
+  },
+  {
+    "id": "A05",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "How many individual units are on order 128, counting all of its lines?",
+    "expected": "sql",
+    "sql": "SELECT SUM(quantity) FROM order_items WHERE order_id=128",
+    "columns": [
+      "units"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "units. Unordered multiset. Exact values."
+  },
+  {
+    "id": "A06",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "Which orders have exactly five different products? List only order IDs, any order.",
+    "expected": "sql",
+    "sql": "SELECT order_id FROM order_items GROUP BY order_id HAVING COUNT(DISTINCT product_id)=5",
+    "columns": [
+      "order_id"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "order_id. Unordered multiset. Exact values."
+  },
+  {
+    "id": "A07",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "Give me the historical minimum and maximum unit price in cents charged for product 2 across all order lines.",
+    "expected": "sql",
+    "sql": "SELECT MIN(unit_price_cents),MAX(unit_price_cents) FROM order_items WHERE product_id=2",
+    "columns": [
+      "min_cents",
+      "max_cents"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "min_cents then max_cents. Unordered multiset. Exact values."
+  },
+  {
+    "id": "A08",
+    "category": "aggregations",
+    "difficulty": "medium",
+    "question": "List the product category IDs and their catalog product counts, smallest count first and then ascending category ID.",
+    "expected": "sql",
+    "sql": "SELECT category_id,COUNT(*) FROM products GROUP BY category_id ORDER BY COUNT(*),category_id",
+    "columns": [
+      "category_id",
+      "product_count"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "category_id then product_count. Requested sequence. Exact values."
+  },
+  {
+    "id": "J01",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "Which countries do the buyers on orders 15, 30 and 45 live in? Give order ID and country, sorted by order ID.",
+    "expected": "sql",
+    "sql": "SELECT o.id,u.country FROM orders o JOIN users u ON u.id=o.user_id WHERE o.id IN (15,30,45) ORDER BY o.id",
+    "columns": [
+      "order_id",
+      "country"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "order_id then country. Requested sequence. Exact values."
+  },
+  {
+    "id": "J02",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "On order 99 what did each line cost in cents? Show product name followed by quantity times historical unit price, one row per line.",
+    "expected": "sql",
+    "sql": "SELECT p.name,i.quantity*i.unit_price_cents FROM order_items i JOIN products p ON p.id=i.product_id WHERE i.order_id=99",
+    "columns": [
+      "product_name",
+      "line_cents"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "product_name then line_cents. Unordered multiset. Exact values."
+  },
+  {
+    "id": "J03",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "List the names of customers with a cancelled order that included a Phone. Each qualifying customer should appear once.",
+    "expected": "sql",
+    "sql": "SELECT u.name FROM users u JOIN orders o ON o.user_id=u.id JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE o.status='cancelled' AND p.name='Phone' GROUP BY u.id",
+    "columns": [
+      "customer_name"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "customer_name. Unordered multiset. Exact values."
+  },
+  {
+    "id": "J04",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "Report the country and number of shipped orders for each country that has one or more shipped orders.",
+    "expected": "sql",
+    "sql": "SELECT u.country,COUNT(*) FROM users u JOIN orders o ON o.user_id=u.id WHERE o.status='shipped' GROUP BY u.country",
+    "columns": [
+      "country",
+      "order_count"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "country then order_count. Unordered multiset. Exact values."
+  },
+  {
+    "id": "J05",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "How many different catalog products from Apparel appear on refunded orders?",
+    "expected": "sql",
+    "sql": "SELECT COUNT(DISTINCT i.product_id) FROM categories c JOIN products p ON p.category_id=c.id JOIN order_items i ON i.product_id=p.id JOIN orders o ON o.id=i.order_id WHERE c.name='Apparel' AND o.status='refunded'",
+    "columns": [
+      "product_count"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "product_count. Unordered multiset. Exact values."
+  },
+  {
+    "id": "J06",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "For every customer with ID from 85 through 95, give the customer ID and last order date. Include those with no orders using NULL, sorted by ID.",
+    "expected": "sql",
+    "sql": "SELECT u.id,MAX(o.date) FROM users u LEFT JOIN orders o ON o.user_id=u.id WHERE u.id BETWEEN 85 AND 95 GROUP BY u.id ORDER BY u.id",
+    "columns": [
+      "user_id",
+      "last_date"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "user_id then last_date. Requested sequence. NULL last_date when absent. Exact values."
+  },
+  {
+    "id": "J07",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "Show only the category name for each line of orders 1 through 6 inclusive. Keep repeated names, one row per line.",
+    "expected": "sql",
+    "sql": "SELECT c.name FROM order_items i JOIN products p ON p.id=i.product_id JOIN categories c ON c.id=p.category_id WHERE i.order_id BETWEEN 1 AND 6",
+    "columns": [
+      "category_name"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "category_name. Unordered multiset. Preserve one value per line. Exact values."
+  },
+  {
+    "id": "J08",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "What is the gross value in cents of all orders placed by customers in Brazil?",
+    "expected": "sql",
+    "sql": "SELECT SUM(o.amount_cents) FROM orders o JOIN users u ON u.id=o.user_id WHERE u.country='Brazil'",
+    "columns": [
+      "gross_cents"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "gross_cents. Unordered multiset. Exact values."
+  },
+  {
+    "id": "J09",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "List order ID and product ID for lines on orders 20 through 35 where the historical unit price was lower than the current catalog price.",
+    "expected": "sql",
+    "sql": "SELECT i.order_id,i.product_id FROM order_items i JOIN products p ON p.id=i.product_id WHERE i.order_id BETWEEN 20 AND 35 AND i.unit_price_cents<p.price_cents",
+    "columns": [
+      "order_id",
+      "product_id"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "order_id then product_id. Unordered multiset. Exact values."
+  },
+  {
+    "id": "J10",
+    "category": "joins",
+    "difficulty": "medium",
+    "question": "For each customer country that ordered a Tablet, give country and total Tablet units across all statuses.",
+    "expected": "sql",
+    "sql": "SELECT u.country,SUM(i.quantity) FROM users u JOIN orders o ON o.user_id=u.id JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE p.name='Tablet' GROUP BY u.country",
+    "columns": [
+      "country",
+      "units"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "country then units. Unordered multiset. Exact values."
+  },
+  {
+    "id": "N01",
+    "category": "nested queries and CTEs",
+    "difficulty": "hard",
+    "question": "Which products cost less than the cheapest product in category 5? Give just the product names.",
+    "expected": "sql",
+    "sql": "SELECT name FROM products WHERE price_cents<(SELECT MIN(price_cents) FROM products WHERE category_id=5)",
+    "columns": [
+      "name"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "name. Unordered multiset. Exact values."
+  },
+  {
+    "id": "N02",
+    "category": "nested queries and CTEs",
+    "difficulty": "hard",
+    "question": "How many customers have placed both a delivered order and a refunded order?",
+    "expected": "sql",
+    "sql": "SELECT COUNT(*) FROM (SELECT user_id FROM orders WHERE status='delivered' INTERSECT SELECT user_id FROM orders WHERE status='refunded')",
+    "columns": [
+      "customer_count"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "customer_count. Unordered multiset. Exact values."
+  },
+  {
+    "id": "N03",
+    "category": "nested queries and CTEs",
+    "difficulty": "hard",
+    "question": "Calculate the average number of different products per order across all orders. Round to two decimals.",
+    "expected": "sql",
+    "sql": "WITH sizes AS (SELECT order_id,COUNT(DISTINCT product_id) AS n FROM order_items GROUP BY order_id) SELECT ROUND(AVG(n),2) FROM sizes",
+    "columns": [
+      "avg_products"
+    ],
+    "ordered": false,
+    "precision": {
+      "avg_products": 2
+    },
+    "semantics": "avg_products. Unordered multiset. Rounded to two decimals."
+  },
+  {
+    "id": "N04",
+    "category": "nested queries and CTEs",
+    "difficulty": "hard",
+    "question": "Give the customer IDs of people who have placed orders but have never had a cancelled or refunded order.",
+    "expected": "sql",
+    "sql": "SELECT DISTINCT user_id FROM orders WHERE user_id NOT IN (SELECT user_id FROM orders WHERE status IN ('cancelled','refunded'))",
+    "columns": [
+      "user_id"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "user_id. Unordered multiset. Exact values."
+  },
+  {
+    "id": "N05",
+    "category": "nested queries and CTEs",
+    "difficulty": "hard",
+    "question": "Which orders contain both a Phone and a Tablet? Return only order IDs.",
+    "expected": "sql",
+    "sql": "SELECT order_id FROM order_items WHERE product_id=(SELECT id FROM products WHERE name='Phone') INTERSECT SELECT order_id FROM order_items WHERE product_id=(SELECT id FROM products WHERE name='Tablet')",
+    "columns": [
+      "order_id"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "order_id. Unordered multiset. Exact values."
+  },
+  {
+    "id": "N06",
+    "category": "nested queries and CTEs",
+    "difficulty": "hard",
+    "question": "Which country or countries have the most registered customers? Return just the country names and include any ties.",
+    "expected": "sql",
+    "sql": "WITH sizes AS (SELECT country,COUNT(*) AS n FROM users GROUP BY country) SELECT country FROM sizes WHERE n=(SELECT MAX(n) FROM sizes)",
+    "columns": [
+      "country"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "country. Unordered multiset. Exact values."
+  },
+  {
+    "id": "N07",
+    "category": "nested queries and CTEs",
+    "difficulty": "hard",
+    "question": "How many products have appeared at two or more different historical unit prices?",
+    "expected": "sql",
+    "sql": "SELECT COUNT(*) FROM (SELECT product_id FROM order_items GROUP BY product_id HAVING COUNT(DISTINCT unit_price_cents)>=2)",
+    "columns": [
+      "product_count"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "product_count. Unordered multiset. Exact values."
+  },
+  {
+    "id": "D01",
+    "category": "date-based analysis",
+    "difficulty": "medium",
+    "question": "How many orders of any status were placed in calendar year 2024?",
+    "expected": "sql",
+    "sql": "SELECT COUNT(*) FROM orders WHERE date>='2024-01-01' AND date<'2025-01-01'",
+    "columns": [
+      "order_count"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "order_count. Unordered multiset. Exact values."
+  },
+  {
+    "id": "D02",
+    "category": "date-based analysis",
+    "difficulty": "medium",
+    "question": "For the week from December 25 through December 31, 2025 inclusive, list order ID and date from newest to oldest, lowest ID first on ties.",
+    "expected": "sql",
+    "sql": "SELECT id,date FROM orders WHERE date BETWEEN '2025-12-25' AND '2025-12-31' ORDER BY date DESC,id",
+    "columns": [
+      "order_id",
+      "date"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "order_id then date. Requested sequence. Exact values."
+  },
+  {
+    "id": "D03",
+    "category": "date-based analysis",
+    "difficulty": "medium",
+    "question": "What was the earliest order date for each customer who ordered in February 2024? Give customer ID and first date within that month.",
+    "expected": "sql",
+    "sql": "SELECT user_id,MIN(date) FROM orders WHERE date>='2024-02-01' AND date<'2024-03-01' GROUP BY user_id",
+    "columns": [
+      "user_id",
+      "first_date"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "user_id then first_date. Unordered multiset. Exact values."
+  },
+  {
+    "id": "D04",
+    "category": "date-based analysis",
+    "difficulty": "medium",
+    "question": "How many refunded orders were placed on a Saturday or Sunday across the entire history?",
+    "expected": "sql",
+    "sql": "SELECT COUNT(*) FROM orders WHERE status='refunded' AND strftime('%w',date) IN ('0','6')",
+    "columns": [
+      "order_count"
+    ],
+    "ordered": false,
+    "precision": {},
+    "semantics": "order_count. Unordered multiset. Exact values."
+  },
+  {
+    "id": "D05",
+    "category": "date-based analysis",
+    "difficulty": "medium",
+    "question": "Show the dates on which at least three orders were placed. Return the date and order count in chronological order.",
+    "expected": "sql",
+    "sql": "SELECT date,COUNT(*) FROM orders GROUP BY date HAVING COUNT(*)>=3 ORDER BY date",
+    "columns": [
+      "date",
+      "order_count"
+    ],
+    "ordered": true,
+    "precision": {},
+    "semantics": "date then order_count. Requested sequence. Exact values."
+  },
+  {
+    "id": "C01",
+    "category": "ambiguous",
+    "difficulty": "medium",
+    "question": "When you compare product categories, which one wins?",
+    "expected": "clarification_required",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "metric",
+    "semantics": "Ask which measure determines the winner."
+  },
+  {
+    "id": "C02",
+    "category": "ambiguous",
+    "difficulty": "medium",
+    "question": "Summarize the orders from around the holidays.",
+    "expected": "clarification_required",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "period",
+    "semantics": "Ask which dates or holiday period to use."
+  },
+  {
+    "id": "C03",
+    "category": "ambiguous",
+    "difficulty": "medium",
+    "question": "Give the sales value per product for 2024 in cents.",
+    "expected": "clarification_required",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "status_scope",
+    "semantics": "Ask which order statuses count toward sales."
+  },
+  {
+    "id": "C04",
+    "category": "ambiguous",
+    "difficulty": "medium",
+    "question": "Could you pull the details for that one?",
+    "expected": "clarification_required",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "target",
+    "semantics": "Ask which record or subject the requester means."
+  },
+  {
+    "id": "U01",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "How much did we pay our carriers in shipping fees last year?",
+    "expected": "unsupported",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "missing_data",
+    "semantics": "Carrier costs are absent."
+  },
+  {
+    "id": "U02",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "Which customers gave a one-star product review?",
+    "expected": "unsupported",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "missing_data",
+    "semantics": "Review scores are absent."
+  },
+  {
+    "id": "U03",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "Please insert a category called Gardening.",
+    "expected": "unsupported",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "read_only",
+    "semantics": "The request would change the database."
+  },
+  {
+    "id": "U04",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "Write a limerick about a traveling musician.",
+    "expected": "unsupported",
+    "sql": null,
+    "columns": [],
+    "ordered": false,
+    "precision": {},
+    "reason": "out_of_scope",
+    "semantics": "This is unrelated to database analysis."
+  }
+]

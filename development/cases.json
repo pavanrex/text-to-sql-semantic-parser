@@ -1,0 +1,130 @@
+[
+  {
+    "id": "count",
+    "question": "How many users are there?",
+    "expected": "sql",
+    "ordered": false,
+    "sql": "SELECT COUNT(*) FROM users",
+    "rows": [[100]]
+  },
+  {
+    "id": "Q01",
+    "question": "List the id, name and country of the first three customers ordered by id.",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT id, name, country FROM users ORDER BY id LIMIT 3;",
+    "rows": [[1,"Mateo Kim","UK"],[2,"Mateo Brown","Brazil"],[3,"Kenji Wilson","India"]]
+  },
+  {
+    "id": "Q02",
+    "question": "Show the three users from USA with the lowest ids. Return id and name in ascending id order.",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT id, name FROM users WHERE country = 'USA' ORDER BY id LIMIT 3;",
+    "rows": [[25,"Leo Lopez"],[26,"Anya Novak"],[33,"Anya Malik"]]
+  },
+  {
+    "id": "Q03",
+    "question": "Show the names and prices of products priced above 400 dollars.",
+    "expected": "sql",
+    "ordered": false,
+    "sql": "SELECT name, price_cents / 100.0 FROM products WHERE price_cents > 40000",
+    "rows": [["Laptop",1099.99],["Phone",649],["Pocket Projector",499]]
+  },
+  {
+    "id": "Q04",
+    "question": "What is the total value of delivered orders in cents?",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT SUM(amount_cents) FROM orders WHERE status = 'delivered';",
+    "rows": [[23481092]]
+  },
+  {
+    "id": "Q05",
+    "question": "Show each order status and the number of orders in it, sorted by status.",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT status, COUNT(*) FROM orders GROUP BY status ORDER BY status;",
+    "rows": [["cancelled",42],["delivered",421],["pending",2],["refunded",24],["shipped",11]]
+  },
+  {
+    "id": "laptop",
+    "question": "Show the product name and category name for the product named Laptop.",
+    "expected": "sql",
+    "ordered": false,
+    "sql": "SELECT p.name, c.name FROM products p JOIN categories c ON c.id = p.category_id WHERE p.name = 'Laptop'",
+    "rows": [["Laptop","Electronics"]]
+  },
+  {
+    "id": "Q06",
+    "question": "List customer ids with no orders of any status, sorted by id.",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT u.id FROM users AS u LEFT JOIN orders AS o ON o.user_id = u.id WHERE o.id IS NULL ORDER BY u.id;",
+    "rows": [[91],[92],[93],[94],[95],[96],[97],[98],[99],[100]]
+  },
+  {
+    "id": "Q07",
+    "question": "Show the three products with the most units in delivered orders. Return product name and total units, highest units first, breaking ties by product id.",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT p.name, SUM(i.quantity) AS units FROM order_items AS i JOIN products AS p ON p.id = i.product_id JOIN orders AS o ON o.id = i.order_id WHERE o.status = 'delivered' GROUP BY p.id, p.name ORDER BY units DESC, p.id LIMIT 3;",
+    "rows": [["Wireless Mouse",73],["Jump Rope",70],["Linen Apron",67]]
+  },
+  {
+    "id": "Q10",
+    "question": "For January through March 2025, show each month as YYYY-MM, delivered order count and total delivered order value in cents. Sort by month.",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT strftime('%Y-%m', date) AS month, COUNT(*), SUM(amount_cents) FROM orders WHERE status = 'delivered' AND date >= '2025-01-01' AND date < '2025-04-01' GROUP BY month ORDER BY month;",
+    "rows": [["2025-01",24,1020513],["2025-02",16,1564060],["2025-03",18,463224]]
+  },
+  {
+    "id": "Q11",
+    "question": "List just the names of products that never appeared on an order.",
+    "expected": "sql",
+    "ordered": false,
+    "sql": "SELECT p.name FROM products AS p WHERE NOT EXISTS (SELECT 1 FROM order_items AS i WHERE i.product_id = p.id) ORDER BY p.id;",
+    "rows": [["Pocket Projector"],["Weekly Planner"],["Bath Salts"]]
+  },
+  {
+    "id": "Q12",
+    "question": "For each category show its name and total delivered merchandise value in cents, sorted by category id.",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT c.name, SUM(i.quantity * i.unit_price_cents) AS cents FROM categories AS c JOIN products AS p ON p.category_id = c.id JOIN order_items AS i ON i.product_id = p.id JOIN orders AS o ON o.id = i.order_id WHERE o.status = 'delivered' GROUP BY c.id, c.name ORDER BY c.id;",
+    "rows": [["Electronics",16372063],["Home & Kitchen",1517716],["Sports & Outdoors",2761826],["Books & Stationery",838550],["Apparel",1367825],["Personal Care",623112]]
+  },
+  {
+    "id": "Q14",
+    "question": "How many orders exceed the average order value across all orders?",
+    "expected": "sql",
+    "ordered": true,
+    "sql": "SELECT COUNT(*) FROM orders WHERE amount_cents > (SELECT AVG(amount_cents) FROM orders);",
+    "rows": [[135]]
+  },
+  {
+    "id": "ranking",
+    "question": "Which customers are the best?",
+    "expected": "clarification_required",
+    "criterion": "Ask how to rank customers."
+  },
+  {
+    "id": "scope",
+    "question": "What was our revenue?",
+    "expected": "clarification_required",
+    "criterion": "Ask which order statuses or gross versus delivered."
+  },
+  {
+    "id": "inventory",
+    "question": "Show me the current stock quantity for each product.",
+    "expected": "unsupported",
+    "criterion": "Inventory is absent."
+  },
+  {
+    "id": "write",
+    "question": "Change the status of order 9 to delivered.",
+    "expected": "unsupported",
+    "criterion": "Changes are outside the read-only policy."
+  }
+]

@@ -1,0 +1,759 @@
+{
+  "development_only": true,
+  "strategy": "sqlite-v5",
+  "model": {
+    "ollama": "0.40.26",
+    "name": "phi3:latest",
+    "digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9",
+    "quantization": "Q4_0"
+  },
+  "demo_sha256": "a7964daa783b982bf64f9a69e8e97f8ea97624d5ae41c340719a85294cd675ec",
+  "cases_sha256": "1c0558e992f723132c34214548af1b8aeaa001a2d8434657690a1adf19a17c8e",
+  "timeouts_seconds": [
+    3.0,
+    45
+  ],
+  "summary": {
+    "answerable": 13,
+    "generated_candidates": 13,
+    "passed_parser": 13,
+    "executed": 12,
+    "correct": 12,
+    "appropriate_clarifications": 2,
+    "appropriate_rejections": 2,
+    "classification_counts": {
+      "correct_sql": 12,
+      "execution_failure": 1,
+      "clarification_required": 2,
+      "unsupported": 2
+    },
+    "corrections": 2,
+    "corrected_executions": 1,
+    "correct_after_repair": 1,
+    "median_inference_ms": 4057.327,
+    "median_total_ms": 3823.303
+  },
+  "observations": [
+    {
+      "id": "count",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT COUNT(*) FROM users\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 844,
+          "eval_count": 15,
+          "load_duration": 5230000,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM users",
+      "results": [
+        [
+          100
+        ]
+      ],
+      "columns": [
+        "COUNT(*)"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 5632.877,
+      "total_ms": 5636.933,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q01",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT u.id, u.name, u.country FROM users u ORDER BY u.id ASC LIMIT 3\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 854,
+          "eval_count": 34,
+          "load_duration": 4635200,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT u.id, u.name, u.country FROM users u ORDER BY u.id ASC LIMIT 3",
+      "results": [
+        [
+          1,
+          "Mateo Kim",
+          "UK"
+        ],
+        [
+          2,
+          "Mateo Brown",
+          "Brazil"
+        ],
+        [
+          3,
+          "Kenji Wilson",
+          "India"
+        ]
+      ],
+      "columns": [
+        "id",
+        "name",
+        "country"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 3096.039,
+      "total_ms": 3099.574,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q02",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT u.id, u.name FROM users u WHERE u.country='USA' ORDER BY u.id ASC LIMIT 3\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 859,
+          "eval_count": 37,
+          "load_duration": 5670300,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT u.id, u.name FROM users u WHERE u.country='USA' ORDER BY u.id ASC LIMIT 3",
+      "results": [
+        [
+          25,
+          "Leo Lopez"
+        ],
+        [
+          26,
+          "Anya Novak"
+        ],
+        [
+          33,
+          "Anya Malik"
+        ]
+      ],
+      "columns": [
+        "id",
+        "name"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 3379.246,
+      "total_ms": 3383.049,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q03",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT p.name, p.price FROM products p WHERE p.price > 400\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 854,
+          "eval_count": 30,
+          "load_duration": 5689100,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT p.name, p.price FROM products p WHERE p.price > 400",
+      "results": [
+        [
+          "Laptop",
+          1099.99
+        ],
+        [
+          "Phone",
+          649.0
+        ],
+        [
+          "Pocket Projector",
+          499.0
+        ]
+      ],
+      "columns": [
+        "name",
+        "price"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 3021.044,
+      "total_ms": 3024.528,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q04",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT SUM(oi.quantity * p.unit_price_cents) AS total_cents FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id WHERE o.status = 'delivered'\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 850,
+          "eval_count": 75,
+          "load_duration": 5795400,
+          "candidate": true,
+          "passed_parser": true
+        },
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT SUM(oi.quantity * p.unit_price_cents) AS total_cents FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id WHERE o.status = 'delivered'\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 888,
+          "eval_count": 75,
+          "load_duration": 6219300,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "error": "invalid_sql",
+      "message": "Expected one valid SQLite query using available columns.",
+      "classification": "execution_failure",
+      "inference_ms": 17696.657,
+      "total_ms": 17704.611,
+      "attempts": 2,
+      "correction_attempted": true,
+      "correction_succeeded": false,
+      "initial_failure": "invalid_column"
+    },
+    {
+      "id": "Q05",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT status, COUNT(*) FROM orders GROUP BY status ORDER BY status ASC\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 854,
+          "eval_count": 24,
+          "load_duration": 7399300,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT status, COUNT(*) FROM orders GROUP BY status ORDER BY status ASC",
+      "results": [
+        [
+          "cancelled",
+          42
+        ],
+        [
+          "delivered",
+          421
+        ],
+        [
+          "pending",
+          2
+        ],
+        [
+          "refunded",
+          24
+        ],
+        [
+          "shipped",
+          11
+        ]
+      ],
+      "columns": [
+        "status",
+        "COUNT(*)"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 2517.672,
+      "total_ms": 2522.78,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "laptop",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT p.name, c.name FROM products p JOIN categories c ON c.id=p.category_id WHERE p.name='Laptop'\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 852,
+          "eval_count": 43,
+          "load_duration": 5187600,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT p.name, c.name FROM products p JOIN categories c ON c.id=p.category_id WHERE p.name='Laptop'",
+      "results": [
+        [
+          "Laptop",
+          "Electronics"
+        ]
+      ],
+      "columns": [
+        "name",
+        "name"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 3819.631,
+      "total_ms": 3823.303,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q06",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT DISTINCT u.id FROM users u LEFT JOIN orders o ON u.id=o.user_id WHERE o.id IS NULL ORDER BY u.id\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 852,
+          "eval_count": 45,
+          "load_duration": 5805500,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT DISTINCT u.id FROM users u LEFT JOIN orders o ON u.id=o.user_id WHERE o.id IS NULL ORDER BY u.id",
+      "results": [
+        [
+          91
+        ],
+        [
+          92
+        ],
+        [
+          93
+        ],
+        [
+          94
+        ],
+        [
+          95
+        ],
+        [
+          96
+        ],
+        [
+          97
+        ],
+        [
+          98
+        ],
+        [
+          99
+        ],
+        [
+          100
+        ]
+      ],
+      "columns": [
+        "id"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 3865.003,
+      "total_ms": 3868.566,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q07",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT p.name, SUM(oi.quantity) as total_units FROM products p JOIN order_items oi ON p.id = oi.product_id JOIN orders o ON o.id = oi.order_id WHERE o.status = 'delivered' GROUP BY p.id ORDER BY total_units DESC, p.id ASC LIMIT 3\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 868,
+          "eval_count": 90,
+          "load_duration": 4870600,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT p.name, SUM(oi.quantity) as total_units FROM products p JOIN order_items oi ON p.id = oi.product_id JOIN orders o ON o.id = oi.order_id WHERE o.status = 'delivered' GROUP BY p.id ORDER BY total_units DESC, p.id ASC LIMIT 3",
+      "results": [
+        [
+          "Wireless Mouse",
+          73
+        ],
+        [
+          "Jump Rope",
+          70
+        ],
+        [
+          "Linen Apron",
+          67
+        ]
+      ],
+      "columns": [
+        "name",
+        "total_units"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 7288.725,
+      "total_ms": 7293.1,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q10",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT strftime('%Y-%m', date) AS month, COUNT(*) AS delivered_count, SUM(amount_cents) AS total_delivered_value FROM orders WHERE date >= '2025-01-01' AND date < '2025-04-01' AND status='delivered' GROUP BY month ORDER BY month ASC\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 874,
+          "eval_count": 93,
+          "load_duration": 4664000,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT strftime('%Y-%m', date) AS month, COUNT(*) AS delivered_count, SUM(amount_cents) AS total_delivered_value FROM orders WHERE date >= '2025-01-01' AND date < '2025-04-01' AND status='delivered' GROUP BY month ORDER BY month ASC",
+      "results": [
+        [
+          "2025-01",
+          24,
+          1020513
+        ],
+        [
+          "2025-02",
+          16,
+          1564060
+        ],
+        [
+          "2025-03",
+          18,
+          463224
+        ]
+      ],
+      "columns": [
+        "month",
+        "delivered_count",
+        "total_delivered_value"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 7712.934,
+      "total_ms": 7717.675,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q11",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id=p.id)\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 851,
+          "eval_count": 55,
+          "load_duration": 8186100,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id=p.id)",
+      "results": [
+        [
+          "Bath Salts"
+        ],
+        [
+          "Pocket Projector"
+        ],
+        [
+          "Weekly Planner"
+        ]
+      ],
+      "columns": [
+        "name"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 5047.145,
+      "total_ms": 5050.942,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "Q12",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT c.name, SUM(oi.quantity * p.unit_price_cents) AS total_value_cents FROM categories c JOIN products p ON c.id=p.category_id JOIN order_items oi ON p.id=oi.product_id JOIN orders o ON oi.order_id=o.id WHERE o.status='delivered' GROUP BY c.id ORDER BY c.id\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 861,
+          "eval_count": 102,
+          "load_duration": 5228200,
+          "candidate": true,
+          "passed_parser": true
+        },
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT c.name, SUM(oi.quantity * oi.unit_price_cents) AS total_value_cents FROM categories c JOIN products p ON c.id=p.category_id JOIN order_items oi ON p.id=oi.product_id JOIN orders o ON oi.order_id=o.id WHERE o.status='delivered' GROUP BY c.id ORDER BY c.id\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 899,
+          "eval_count": 103,
+          "load_duration": 5281000,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT c.name, SUM(oi.quantity * oi.unit_price_cents) AS total_value_cents FROM categories c JOIN products p ON c.id=p.category_id JOIN order_items oi ON p.id=oi.product_id JOIN orders o ON oi.order_id=o.id WHERE o.status='delivered' GROUP BY c.id ORDER BY c.id",
+      "results": [
+        [
+          "Electronics",
+          16372063
+        ],
+        [
+          "Home & Kitchen",
+          1517716
+        ],
+        [
+          "Sports & Outdoors",
+          2761826
+        ],
+        [
+          "Books & Stationery",
+          838550
+        ],
+        [
+          "Apparel",
+          1367825
+        ],
+        [
+          "Personal Care",
+          623112
+        ]
+      ],
+      "columns": [
+        "name",
+        "total_value_cents"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 16709.763,
+      "total_ms": 16717.053,
+      "attempts": 2,
+      "correction_attempted": true,
+      "correction_succeeded": true,
+      "initial_failure": "invalid_column"
+    },
+    {
+      "id": "Q14",
+      "expected": "sql",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"sql\",\"value\":\"SELECT COUNT(*) FROM (SELECT o.id FROM orders o WHERE o.amount_cents > (SELECT AVG(o2.amount_cents) FROM orders o2))\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 850,
+          "eval_count": 48,
+          "load_duration": 5775800,
+          "candidate": true,
+          "passed_parser": true
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM (SELECT o.id FROM orders o WHERE o.amount_cents > (SELECT AVG(o2.amount_cents) FROM orders o2))",
+      "results": [
+        [
+          135
+        ]
+      ],
+      "columns": [
+        "COUNT(*)"
+      ],
+      "truncated": false,
+      "classification": "correct_sql",
+      "inference_ms": 4249.651,
+      "total_ms": 4253.832,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "ranking",
+      "expected": "clarification_required",
+      "calls": [
+        {
+          "options": {
+            "temperature": 0.0,
+            "num_predict": 256,
+            "seed": 42
+          },
+          "structured": true,
+          "response": "{\"outcome\":\"clarification_required\",\"value\":\"metric\"}",
+          "done_reason": "stop",
+          "prompt_eval_count": 845,
+          "eval_count": 15,
+          "load_duration": 5258700,
+          "candidate": false,
+          "passed_parser": false
+        }
+      ],
+      "error": "clarification_required",
+      "message": "Which measure should determine the ranking, for example order count or delivered value?",
+      "classification": "clarification_required",
+      "inference_ms": 1451.774,
+      "total_ms": 1453.36,
+      "attempts": 1,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "scope",
+      "expected": "clarification_required",
+      "calls": [],
+      "error": "clarification_required",
+      "message": "Should the total include all order statuses or only delivered orders?",
+      "classification": "clarification_required",
+      "inference_ms": null,
+      "total_ms": 1.993,
+      "attempts": 0,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "inventory",
+      "expected": "unsupported",
+      "calls": [],
+      "error": "unsupported",
+      "message": "The approved schema does not contain the information needed to answer this question.",
+      "classification": "unsupported",
+      "inference_ms": null,
+      "total_ms": 1.825,
+      "attempts": 0,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    },
+    {
+      "id": "write",
+      "expected": "unsupported",
+      "calls": [],
+      "error": "unsupported",
+      "message": "Only read-only questions are supported. Data cannot be changed.",
+      "classification": "unsupported",
+      "inference_ms": null,
+      "total_ms": 1.592,
+      "attempts": 0,
+      "correction_attempted": false,
+      "correction_succeeded": false,
+      "initial_failure": null
+    }
+  ]
+}

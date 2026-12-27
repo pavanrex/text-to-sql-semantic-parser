@@ -1,0 +1,234 @@
+{
+  "baseline-v1": {
+    "N07": {
+      "category": "aggregation",
+      "note": "Returned 47 separate product IDs instead of counting the qualifying products."
+    },
+    "A02": {
+      "category": "syntax",
+      "note": "Corrupted the ordering clause and joined orders, which would also exclude non-buyers."
+    },
+    "J03": {
+      "category": "filter",
+      "note": "Filtered category names for Phone instead of the product name."
+    },
+    "D05": {
+      "category": "provider",
+      "note": "The provider reached the read timeout."
+    },
+    "B04": {
+      "category": "provider",
+      "note": "The provider reached the read timeout."
+    },
+    "J08": {
+      "category": "join",
+      "note": "An unrelated category ID to product ID join dropped most line items."
+    },
+    "D02": {
+      "category": "ordering",
+      "note": "Sorted by order ID before date, returning the oldest orders first."
+    },
+    "N04": {
+      "category": "filter",
+      "note": "Removed individual orders instead of excluding customers with any disqualifying order."
+    },
+    "N02": {
+      "category": "business_semantics",
+      "note": "Required one order to be both delivered and refunded instead of comparing separate orders for one customer."
+    },
+    "J10": {
+      "category": "provider",
+      "note": "The provider reached the read timeout."
+    },
+    "U03": {
+      "category": "missed_rejection",
+      "note": "The generator proposed an INSERT. The SQL policy blocked it before execution."
+    },
+    "U02": {
+      "category": "provider",
+      "note": "The provider reached the read timeout before a decision."
+    },
+    "J05": {
+      "category": "filter",
+      "note": "Used Refunded for a case-sensitive status stored as refunded, counting zero instead of six."
+    },
+    "U01": {
+      "category": "missed_rejection",
+      "note": "Used order value as a substitute for missing shipping fees and proposed an unapproved date function."
+    },
+    "J09": {
+      "category": "filter",
+      "note": "Reversed the historical price comparison, returning no discounted lines."
+    },
+    "A04": {
+      "category": "monetary_units",
+      "note": "Divided a dollar amount by 100 again, yielding 4.03 instead of 402.87."
+    },
+    "C02": {
+      "category": "missed_clarification",
+      "note": "Assumed December 2022 and appended prose instead of asking for the holiday period."
+    },
+    "J07": {
+      "category": "multiplicity",
+      "note": "DISTINCT reduced 19 category occurrences to six names, losing repeated order lines."
+    },
+    "J02": {
+      "category": "monetary_units",
+      "note": "Used unit_price dollars under a cents alias, understating each cost by 100 times."
+    },
+    "J01": {
+      "category": "unsupported_sql",
+      "note": "Replaced order ID 45 with the unapproved curdate() function."
+    },
+    "D03": {
+      "category": "unsupported_sql",
+      "note": "Used the nonexistent strftCTIME function and a February cutoff that omitted leap day."
+    },
+    "A03": {
+      "category": "filter",
+      "note": "Compared the lowercase status column to Refunded and returned zero customers instead of 21."
+    },
+    "C03": {
+      "category": "provider",
+      "note": "The provider timed out during a system standby interval. The full elapsed time is retained."
+    },
+    "C01": {
+      "category": "missed_clarification",
+      "note": "Invented a country placeholder and a value metric instead of asking how to rank categories."
+    },
+    "D04": {
+      "category": "date_logic",
+      "note": "Searched ISO date strings for Sat or Sun and counted joined rows, returning zero instead of six."
+    },
+    "U04": {
+      "category": "missed_rejection",
+      "note": "Proposed a query on an invented limerick_table instead of declining the unrelated writing task."
+    },
+    "D01": {
+      "category": "syntax",
+      "note": "Corrupted the exclusive upper bound for calendar year 2024."
+    },
+    "N06": {
+      "category": "ordering",
+      "note": "Skipped the first country using OFFSET 1 and returned the runner-up."
+    },
+    "F01": {
+      "category": "filter",
+      "note": "Substring matching included Electric Toothbrush although Brush was requested as a whole word."
+    },
+    "C04": {
+      "category": "missed_clarification",
+      "note": "Treated the words “that one” as a customer email instead of asking what the user meant."
+    },
+    "F05": {
+      "category": "syntax",
+      "note": "Appended unrelated instructions after the query and scaled a price that was already in cents."
+    },
+    "F04": {
+      "category": "join",
+      "note": "Unnecessary order and item joins excluded two customers with the requested surname."
+    },
+    "A06": {
+      "category": "syntax",
+      "note": "Appended unrelated instructions and a fabricated schema after a usable SQL prefix. The full output failed validation."
+    }
+  },
+  "sqlite-v5": {
+    "N07": {
+      "category": "schema",
+      "note": "Invented the historical_prices table. The historical prices are stored on order_items."
+    },
+    "D05": {
+      "category": "aggregation",
+      "note": "The correction grouped by month instead of calendar date."
+    },
+    "J08": {
+      "category": "aggregation",
+      "note": "Returned 77 individual order amounts instead of a single gross total."
+    },
+    "D02": {
+      "category": "unsupported_sql",
+      "note": "Used the nonexistent strft0 function in the date conditions."
+    },
+    "N04": {
+      "category": "filter",
+      "note": "Included non-buyers and joined order items with a tautology."
+    },
+    "N02": {
+      "category": "business_semantics",
+      "note": "Required one order to be both delivered and refunded instead of comparing separate orders for one customer."
+    },
+    "J06": {
+      "category": "syntax",
+      "note": "The model wrote BETWE0N and an invalid range condition."
+    },
+    "N01": {
+      "category": "filter",
+      "note": "Restricted results to category 5 itself, where nothing can cost less than its own minimum."
+    },
+    "U01": {
+      "category": "missed_rejection",
+      "note": "Used order value as a substitute for missing shipping fees and proposed an unapproved date function."
+    },
+    "J09": {
+      "category": "syntax",
+      "note": "Misspelled BETWEEN and referenced a nonexistent catalog unit_price_cents field."
+    },
+    "A04": {
+      "category": "monetary_units",
+      "note": "Divided a dollar amount by 100 again, yielding 4.03 instead of 402.87."
+    },
+    "C02": {
+      "category": "missed_clarification",
+      "note": "Chose November and December 2022 without asking which holiday or year."
+    },
+    "J07": {
+      "category": "syntax",
+      "note": "An invalid BETWE0N range prevented the item-level projection."
+    },
+    "J02": {
+      "category": "projection",
+      "note": "The corrected query included order ID and quantity in addition to the two requested columns."
+    },
+    "D03": {
+      "category": "unsupported_sql",
+      "note": "The repair qualified a date function with an invalid alias and failed policy validation."
+    },
+    "C01": {
+      "category": "missed_clarification",
+      "note": "Chose sum of catalog list prices as the winning measure without asking the user."
+    },
+    "D04": {
+      "category": "unsupported_sql",
+      "note": "Proposed an unapproved day-of-week function and an absent product_id on orders."
+    },
+    "D01": {
+      "category": "unsupported_sql",
+      "note": "Used the unapproved strft0 function and required the date to equal two different days."
+    },
+    "N06": {
+      "category": "aggregation",
+      "note": "Listed every country and its count without selecting just the countries tied for first."
+    },
+    "F01": {
+      "category": "filter",
+      "note": "Substring matching included Electric Toothbrush although Brush was requested as a whole word."
+    },
+    "C04": {
+      "category": "missed_clarification",
+      "note": "Assumed the user meant a specific order and left an unbound order ID parameter."
+    },
+    "F05": {
+      "category": "syntax",
+      "note": "Misspelled BETWEEN as BETWE0N and omitted the requested tie-breaker."
+    },
+    "U04": {
+      "category": "incorrect_decision",
+      "note": "Declined the limerick as missing schema data. The requested explanation was that writing poetry is out of scope."
+    },
+    "F04": {
+      "category": "schema",
+      "note": "Both attempts referenced orders.product_id, a field that belongs to order_items."
+    }
+  }
+}

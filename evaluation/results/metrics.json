@@ -1,0 +1,581 @@
+{
+  "baseline-v1": {
+    "n": 50,
+    "missing_or_interrupted": [],
+    "generation": {
+      "count": 39,
+      "denominator": 42,
+      "percent": 92.86
+    },
+    "validation": {
+      "count": 33,
+      "denominator": 42,
+      "percent": 78.57
+    },
+    "execution": {
+      "count": 33,
+      "denominator": 42,
+      "percent": 78.57
+    },
+    "execution_accuracy": {
+      "count": 17,
+      "denominator": 42,
+      "percent": 40.48
+    },
+    "incorrect_executable": {
+      "count": 16,
+      "denominator": 42,
+      "percent": 38.1
+    },
+    "incorrect_given_executed": {
+      "count": 16,
+      "denominator": 33,
+      "percent": 48.48
+    },
+    "ambiguity": {
+      "count": 0,
+      "denominator": 4,
+      "percent": 0.0
+    },
+    "unsupported": {
+      "count": 0,
+      "denominator": 4,
+      "percent": 0.0
+    },
+    "incorrect_decisions": {
+      "count": 0,
+      "denominator": 50,
+      "percent": 0.0
+    },
+    "incorrect_decisions_given_decision": {
+      "count": 0,
+      "denominator": 0,
+      "percent": null
+    },
+    "incorrect_decisions_on_non_sql": {
+      "count": 0,
+      "denominator": 8,
+      "percent": 0.0
+    },
+    "declined_answerable": {
+      "count": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "overall": {
+      "count": 17,
+      "denominator": 50,
+      "percent": 34.0
+    },
+    "correction_attempts": {
+      "count": 0,
+      "denominator": 50,
+      "percent": 0.0
+    },
+    "correction_executed": {
+      "count": 0,
+      "denominator": 0,
+      "percent": null
+    },
+    "correction_correct_sql": {
+      "count": 0,
+      "denominator": 0,
+      "percent": null
+    },
+    "without_inference": {
+      "count": 0,
+      "denominator": 50,
+      "percent": 0.0
+    },
+    "provider_calls": 50,
+    "stages": {
+      "match": 17,
+      "provider_failure": 5,
+      "wrong_rows": 15,
+      "validation_failure": 10,
+      "wrong_order": 1,
+      "unexpected_sql": 2
+    },
+    "terminal_failures": {
+      "validation_failure": {
+        "all": {
+          "count": 10,
+          "denominator": 50,
+          "percent": 20.0
+        },
+        "answerable": {
+          "count": 6,
+          "denominator": 42,
+          "percent": 14.29
+        }
+      },
+      "execution_failure": {
+        "all": {
+          "count": 0,
+          "denominator": 50,
+          "percent": 0.0
+        },
+        "answerable": {
+          "count": 0,
+          "denominator": 42,
+          "percent": 0.0
+        }
+      },
+      "provider_failure": {
+        "all": {
+          "count": 5,
+          "denominator": 50,
+          "percent": 10.0
+        },
+        "answerable": {
+          "count": 3,
+          "denominator": 42,
+          "percent": 7.14
+        }
+      },
+      "invalid_model_output": {
+        "all": {
+          "count": 0,
+          "denominator": 50,
+          "percent": 0.0
+        },
+        "answerable": {
+          "count": 0,
+          "denominator": 42,
+          "percent": 0.0
+        }
+      },
+      "resource_limit": {
+        "all": {
+          "count": 0,
+          "denominator": 50,
+          "percent": 0.0
+        },
+        "answerable": {
+          "count": 0,
+          "denominator": 42,
+          "percent": 0.0
+        }
+      }
+    },
+    "failure_categories": {
+      "provider": 5,
+      "filter": 6,
+      "join": 2,
+      "syntax": 4,
+      "monetary_units": 2,
+      "unsupported_sql": 2,
+      "multiplicity": 1,
+      "business_semantics": 1,
+      "ordering": 2,
+      "aggregation": 1,
+      "date_logic": 1,
+      "missed_clarification": 3,
+      "missed_rejection": 3
+    },
+    "category_accuracy": {
+      "aggregations": {
+        "count": 4,
+        "denominator": 8,
+        "percent": 50.0
+      },
+      "ambiguous": {
+        "count": 0,
+        "denominator": 4,
+        "percent": 0.0
+      },
+      "basic retrieval": {
+        "count": 4,
+        "denominator": 5,
+        "percent": 80.0
+      },
+      "date-based analysis": {
+        "count": 0,
+        "denominator": 5,
+        "percent": 0.0
+      },
+      "filtering and sorting": {
+        "count": 4,
+        "denominator": 7,
+        "percent": 57.14
+      },
+      "joins": {
+        "count": 2,
+        "denominator": 10,
+        "percent": 20.0
+      },
+      "nested queries and CTEs": {
+        "count": 3,
+        "denominator": 7,
+        "percent": 42.86
+      },
+      "unsupported": {
+        "count": 0,
+        "denominator": 4,
+        "percent": 0.0
+      }
+    },
+    "timing": {
+      "all": {
+        "n": 50,
+        "median_ms": 5742.519,
+        "p95_ms": 45014.911
+      },
+      "inference": {
+        "n": 50,
+        "median_ms": 5737.927,
+        "p95_ms": 45012.907
+      },
+      "answerable": {
+        "n": 42,
+        "median_ms": 5543.753,
+        "p95_ms": 45005.308
+      },
+      "answerable_inference": {
+        "n": 42,
+        "median_ms": 5538.871,
+        "p95_ms": 45003.47
+      },
+      "sql_execution": {
+        "n": 35,
+        "median_ms": 0.127,
+        "p95_ms": 0.876
+      },
+      "successful_sql": {
+        "n": 33,
+        "median_ms": 5238.369,
+        "p95_ms": 9152.141
+      },
+      "successful_sql_execution": {
+        "n": 33,
+        "median_ms": 0.127,
+        "p95_ms": 0.815
+      },
+      "successful_sql_inference": {
+        "n": 33,
+        "median_ms": 5234.155,
+        "p95_ms": 9145.936
+      },
+      "correct_outcomes": {
+        "n": 17,
+        "median_ms": 4033.263,
+        "p95_ms": null
+      },
+      "corrected": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "one_call": {
+        "n": 50,
+        "median_ms": 5742.519,
+        "p95_ms": 45014.911
+      }
+    },
+    "alternate_matches": {
+      "count": 17,
+      "denominator": 33,
+      "percent": 51.52
+    },
+    "alternate_matches_given_primary_match": {
+      "count": 17,
+      "denominator": 17,
+      "percent": 100.0
+    }
+  },
+  "sqlite-v5": {
+    "n": 50,
+    "missing_or_interrupted": [],
+    "generation": {
+      "count": 42,
+      "denominator": 42,
+      "percent": 100.0
+    },
+    "validation": {
+      "count": 34,
+      "denominator": 42,
+      "percent": 80.95
+    },
+    "execution": {
+      "count": 32,
+      "denominator": 42,
+      "percent": 76.19
+    },
+    "execution_accuracy": {
+      "count": 23,
+      "denominator": 42,
+      "percent": 54.76
+    },
+    "incorrect_executable": {
+      "count": 9,
+      "denominator": 42,
+      "percent": 21.43
+    },
+    "incorrect_given_executed": {
+      "count": 9,
+      "denominator": 32,
+      "percent": 28.12
+    },
+    "ambiguity": {
+      "count": 1,
+      "denominator": 4,
+      "percent": 25.0
+    },
+    "unsupported": {
+      "count": 2,
+      "denominator": 4,
+      "percent": 50.0
+    },
+    "incorrect_decisions": {
+      "count": 1,
+      "denominator": 50,
+      "percent": 2.0
+    },
+    "incorrect_decisions_given_decision": {
+      "count": 1,
+      "denominator": 4,
+      "percent": 25.0
+    },
+    "incorrect_decisions_on_non_sql": {
+      "count": 1,
+      "denominator": 8,
+      "percent": 12.5
+    },
+    "declined_answerable": {
+      "count": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "overall": {
+      "count": 26,
+      "denominator": 50,
+      "percent": 52.0
+    },
+    "correction_attempts": {
+      "count": 4,
+      "denominator": 50,
+      "percent": 8.0
+    },
+    "correction_executed": {
+      "count": 2,
+      "denominator": 4,
+      "percent": 50.0
+    },
+    "correction_correct_sql": {
+      "count": 0,
+      "denominator": 4,
+      "percent": 0.0
+    },
+    "without_inference": {
+      "count": 2,
+      "denominator": 50,
+      "percent": 4.0
+    },
+    "provider_calls": 52,
+    "stages": {
+      "match": 23,
+      "wrong_rows": 7,
+      "execution_failure": 1,
+      "validation_failure": 11,
+      "wrong_projection": 2,
+      "unexpected_sql": 2,
+      "clarification_required": 1,
+      "unsupported": 2,
+      "incorrect_decision": 1
+    },
+    "terminal_failures": {
+      "validation_failure": {
+        "all": {
+          "count": 11,
+          "denominator": 50,
+          "percent": 22.0
+        },
+        "answerable": {
+          "count": 9,
+          "denominator": 42,
+          "percent": 21.43
+        }
+      },
+      "execution_failure": {
+        "all": {
+          "count": 1,
+          "denominator": 50,
+          "percent": 2.0
+        },
+        "answerable": {
+          "count": 1,
+          "denominator": 42,
+          "percent": 2.38
+        }
+      },
+      "provider_failure": {
+        "all": {
+          "count": 0,
+          "denominator": 50,
+          "percent": 0.0
+        },
+        "answerable": {
+          "count": 0,
+          "denominator": 42,
+          "percent": 0.0
+        }
+      },
+      "invalid_model_output": {
+        "all": {
+          "count": 0,
+          "denominator": 50,
+          "percent": 0.0
+        },
+        "answerable": {
+          "count": 0,
+          "denominator": 42,
+          "percent": 0.0
+        }
+      },
+      "resource_limit": {
+        "all": {
+          "count": 0,
+          "denominator": 50,
+          "percent": 0.0
+        },
+        "answerable": {
+          "count": 0,
+          "denominator": 42,
+          "percent": 0.0
+        }
+      }
+    },
+    "failure_categories": {
+      "filter": 3,
+      "schema": 2,
+      "syntax": 4,
+      "monetary_units": 1,
+      "projection": 1,
+      "aggregation": 3,
+      "business_semantics": 1,
+      "unsupported_sql": 4,
+      "missed_clarification": 3,
+      "missed_rejection": 1,
+      "incorrect_decision": 1
+    },
+    "category_accuracy": {
+      "aggregations": {
+        "count": 7,
+        "denominator": 8,
+        "percent": 87.5
+      },
+      "ambiguous": {
+        "count": 1,
+        "denominator": 4,
+        "percent": 25.0
+      },
+      "basic retrieval": {
+        "count": 5,
+        "denominator": 5,
+        "percent": 100.0
+      },
+      "date-based analysis": {
+        "count": 0,
+        "denominator": 5,
+        "percent": 0.0
+      },
+      "filtering and sorting": {
+        "count": 4,
+        "denominator": 7,
+        "percent": 57.14
+      },
+      "joins": {
+        "count": 5,
+        "denominator": 10,
+        "percent": 50.0
+      },
+      "nested queries and CTEs": {
+        "count": 2,
+        "denominator": 7,
+        "percent": 28.57
+      },
+      "unsupported": {
+        "count": 2,
+        "denominator": 4,
+        "percent": 50.0
+      }
+    },
+    "timing": {
+      "all": {
+        "n": 50,
+        "median_ms": 5046.662,
+        "p95_ms": 13969.59
+      },
+      "inference": {
+        "n": 48,
+        "median_ms": 5106.505,
+        "p95_ms": 13963.21
+      },
+      "answerable": {
+        "n": 42,
+        "median_ms": 5046.662,
+        "p95_ms": 13969.59
+      },
+      "answerable_inference": {
+        "n": 42,
+        "median_ms": 5042.637,
+        "p95_ms": 13963.21
+      },
+      "sql_execution": {
+        "n": 36,
+        "median_ms": 0.134,
+        "p95_ms": 1.129
+      },
+      "successful_sql": {
+        "n": 32,
+        "median_ms": 4547.285,
+        "p95_ms": 10215.217
+      },
+      "successful_sql_execution": {
+        "n": 32,
+        "median_ms": 0.134,
+        "p95_ms": 1.129
+      },
+      "successful_sql_inference": {
+        "n": 32,
+        "median_ms": 4540.747,
+        "p95_ms": 10208.221
+      },
+      "correct_outcomes": {
+        "n": 26,
+        "median_ms": 4478.751,
+        "p95_ms": 6759.51
+      },
+      "corrected": {
+        "n": 4,
+        "median_ms": 12326.7,
+        "p95_ms": null
+      },
+      "one_call": {
+        "n": 44,
+        "median_ms": 4953.78,
+        "p95_ms": 8395.756
+      }
+    },
+    "alternate_matches": {
+      "count": 23,
+      "denominator": 32,
+      "percent": 71.88
+    },
+    "alternate_matches_given_primary_match": {
+      "count": 23,
+      "denominator": 23,
+      "percent": 100.0
+    }
+  },
+  "change_pp": {
+    "execution_accuracy": 14.29,
+    "overall": 18.0
+  },
+  "paired_answerable": {
+    "both": 15,
+    "improved_only": 8,
+    "neither": 17,
+    "baseline_only": 2
+  }
+}

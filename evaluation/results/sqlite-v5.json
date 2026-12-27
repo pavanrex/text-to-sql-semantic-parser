@@ -1,0 +1,2441 @@
+[
+  {
+    "id": "N07",
+    "sequence": 2,
+    "started_utc": "2026-12-26T23:31:31+00:00",
+    "error": "unauthorized_sql",
+    "message": "The query requests an operation or data outside the allowed policy.",
+    "status": 403,
+    "candidates": [
+      "SELECT p.id FROM products p WHERE EXISTS (SELECT 1 FROM historical_prices hp WHERE hp.product_id=p.id GROUP BY hp.price_cents HAVING COUNT(DISTINCT hp.price_cents) >= 2)"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 15029.782,
+    "validation_ms": 0.711,
+    "execution_ms": null,
+    "total_ms": 15033.446
+  },
+  {
+    "id": "A02",
+    "sequence": 3,
+    "started_utc": "2026-12-26T23:31:46+00:00",
+    "sql": "SELECT u.country, COUNT(DISTINCT u.id) as customer_count FROM users u GROUP BY u.country HAVING customer_count >= 10 ORDER BY customer_count DESC, u.country ASC",
+    "columns": [
+      "country",
+      "customer_count"
+    ],
+    "rows": [
+      [
+        "India",
+        18
+      ],
+      [
+        "USA",
+        17
+      ],
+      [
+        "Brazil",
+        14
+      ],
+      [
+        "Canada",
+        10
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT u.country, COUNT(DISTINCT u.id) as customer_count FROM users u GROUP BY u.country HAVING customer_count >= 10 ORDER BY customer_count DESC, u.country ASC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 5066.823,
+    "validation_ms": 0.861,
+    "execution_ms": 0.118,
+    "total_ms": 5071.346
+  },
+  {
+    "id": "B03",
+    "sequence": 6,
+    "started_utc": "2026-12-26T23:32:47+00:00",
+    "sql": "SELECT DISTINCT country FROM users",
+    "columns": [
+      "country"
+    ],
+    "rows": [
+      [
+        "Australia"
+      ],
+      [
+        "Brazil"
+      ],
+      [
+        "Canada"
+      ],
+      [
+        "France"
+      ],
+      [
+        "Germany"
+      ],
+      [
+        "India"
+      ],
+      [
+        "Japan"
+      ],
+      [
+        "Mexico"
+      ],
+      [
+        "UK"
+      ],
+      [
+        "USA"
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT DISTINCT country FROM users"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 1977.056,
+    "validation_ms": 0.304,
+    "execution_ms": 0.08,
+    "total_ms": 1980.808
+  },
+  {
+    "id": "J03",
+    "sequence": 7,
+    "started_utc": "2026-12-26T23:32:49+00:00",
+    "sql": "SELECT DISTINCT u.name FROM users u JOIN orders o ON u.id=o.user_id JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE o.status='cancelled' AND p.name='Phone'",
+    "columns": [
+      "name"
+    ],
+    "rows": [
+      [
+        "Aiko Green"
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT DISTINCT u.name FROM users u JOIN orders o ON u.id=o.user_id JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE o.status='cancelled' AND p.name='Phone'"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 6251.859,
+    "validation_ms": 0.793,
+    "execution_ms": 0.134,
+    "total_ms": 6255.818
+  },
+  {
+    "id": "A01",
+    "sequence": 10,
+    "started_utc": "2026-12-26T23:33:05+00:00",
+    "sql": "SELECT MIN(price_cents), MAX(price_cents) FROM products",
+    "columns": [
+      "MIN(price_cents)",
+      "MAX(price_cents)"
+    ],
+    "rows": [
+      [
+        450,
+        109999
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT MIN(price_cents), MAX(price_cents) FROM products"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 2518.155,
+    "validation_ms": 0.468,
+    "execution_ms": 0.073,
+    "total_ms": 2521.827
+  },
+  {
+    "id": "D05",
+    "sequence": 11,
+    "started_utc": "2026-12-26T23:33:07+00:00",
+    "sql": "SELECT strftime('%Y-%m', date) AS month, COUNT(*) AS order_count FROM orders GROUP BY month HAVING COUNT(*) >= 3 ORDER BY month ASC",
+    "columns": [
+      "month",
+      "order_count"
+    ],
+    "rows": [
+      [
+        "2024-01",
+        19
+      ],
+      [
+        "2024-02",
+        29
+      ],
+      [
+        "2024-03",
+        20
+      ],
+      [
+        "2024-04",
+        25
+      ],
+      [
+        "2024-05",
+        23
+      ],
+      [
+        "2024-06",
+        22
+      ],
+      [
+        "2024-07",
+        21
+      ],
+      [
+        "2024-08",
+        17
+      ],
+      [
+        "2024-09",
+        15
+      ],
+      [
+        "2024-10",
+        14
+      ],
+      [
+        "2024-11",
+        15
+      ],
+      [
+        "2024-12",
+        32
+      ],
+      [
+        "2025-01",
+        27
+      ],
+      [
+        "2025-02",
+        19
+      ],
+      [
+        "2025-03",
+        22
+      ],
+      [
+        "2025-04",
+        21
+      ],
+      [
+        "2025-05",
+        17
+      ],
+      [
+        "2025-06",
+        18
+      ],
+      [
+        "2025-07",
+        25
+      ],
+      [
+        "2025-08",
+        19
+      ],
+      [
+        "2025-09",
+        22
+      ],
+      [
+        "2025-10",
+        19
+      ],
+      [
+        "2025-11",
+        14
+      ],
+      [
+        "2025-12",
+        25
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT strft0.date, COUNT(*) as order_count FROM (SELECT o.date FROM orders o GROUP BY o.date HAVING COUNT(*) >= 3) as str0 JOIN orders o ON str0.date = o.date GROUP BY str0.date ORDER BY str0.date",
+      "SELECT strftime('%Y-%m', date) AS month, COUNT(*) AS order_count FROM orders GROUP BY month HAVING COUNT(*) >= 3 ORDER BY month ASC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 2,
+    "initial_failure": "invalid_column",
+    "correction_attempted": true,
+    "correction_succeeded": true,
+    "inference_ms": 10208.221,
+    "validation_ms": 2.084,
+    "execution_ms": 0.412,
+    "total_ms": 10215.217
+  },
+  {
+    "id": "B04",
+    "sequence": 14,
+    "started_utc": "2026-12-26T23:34:47+00:00",
+    "sql": "SELECT c.id, p.price_cents FROM products p JOIN categories c ON c.id=p.category_id WHERE p.name='Rain Jacket'",
+    "columns": [
+      "id",
+      "price_cents"
+    ],
+    "rows": [
+      [
+        5,
+        8900
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT c.id, p.price_cents FROM products p JOIN categories c ON c.id=p.category_id WHERE p.name='Rain Jacket'"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4423.794,
+    "validation_ms": 0.704,
+    "execution_ms": 0.087,
+    "total_ms": 4468.965
+  },
+  {
+    "id": "J08",
+    "sequence": 15,
+    "started_utc": "2026-12-26T23:34:52+00:00",
+    "sql": "SELECT o.amount_cents FROM orders o JOIN users u ON u.id=o.user_id WHERE u.country='Brazil'",
+    "columns": [
+      "amount_cents"
+    ],
+    "rows": [
+      [
+        9487
+      ],
+      [
+        127068
+      ],
+      [
+        34986
+      ],
+      [
+        35394
+      ],
+      [
+        333146
+      ],
+      [
+        6894
+      ],
+      [
+        118727
+      ],
+      [
+        82583
+      ],
+      [
+        25444
+      ],
+      [
+        24548
+      ],
+      [
+        4247
+      ],
+      [
+        27850
+      ],
+      [
+        27299
+      ],
+      [
+        4589
+      ],
+      [
+        29093
+      ],
+      [
+        16661
+      ],
+      [
+        94457
+      ],
+      [
+        4829
+      ],
+      [
+        45708
+      ],
+      [
+        132284
+      ],
+      [
+        2648
+      ],
+      [
+        19074
+      ],
+      [
+        47156
+      ],
+      [
+        26922
+      ],
+      [
+        32459
+      ],
+      [
+        61238
+      ],
+      [
+        47385
+      ],
+      [
+        24047
+      ],
+      [
+        125898
+      ],
+      [
+        58764
+      ],
+      [
+        4495
+      ],
+      [
+        52695
+      ],
+      [
+        42774
+      ],
+      [
+        14648
+      ],
+      [
+        43411
+      ],
+      [
+        110904
+      ],
+      [
+        441991
+      ],
+      [
+        13347
+      ],
+      [
+        31092
+      ],
+      [
+        39299
+      ],
+      [
+        20969
+      ],
+      [
+        8399
+      ],
+      [
+        45418
+      ],
+      [
+        23601
+      ],
+      [
+        22942
+      ],
+      [
+        36983
+      ],
+      [
+        23282
+      ],
+      [
+        23143
+      ],
+      [
+        30595
+      ],
+      [
+        6739
+      ],
+      [
+        22044
+      ],
+      [
+        124699
+      ],
+      [
+        47347
+      ],
+      [
+        14528
+      ],
+      [
+        23275
+      ],
+      [
+        7238
+      ],
+      [
+        371729
+      ],
+      [
+        25847
+      ],
+      [
+        13717
+      ],
+      [
+        8499
+      ],
+      [
+        69857
+      ],
+      [
+        26746
+      ],
+      [
+        11549
+      ],
+      [
+        24852
+      ],
+      [
+        8740
+      ],
+      [
+        9598
+      ],
+      [
+        56588
+      ],
+      [
+        40620
+      ],
+      [
+        143689
+      ],
+      [
+        42338
+      ],
+      [
+        12842
+      ],
+      [
+        50087
+      ],
+      [
+        7300
+      ],
+      [
+        55719
+      ],
+      [
+        22728
+      ],
+      [
+        25595
+      ],
+      [
+        23890
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.amount_cents FROM orders o JOIN users u ON u.id=o.user_id WHERE u.country='Brazil'"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 3508.716,
+    "validation_ms": 0.502,
+    "execution_ms": 0.319,
+    "total_ms": 3512.895
+  },
+  {
+    "id": "D02",
+    "sequence": 18,
+    "started_utc": "2026-12-26T23:35:07+00:00",
+    "error": "unauthorized_sql",
+    "message": "The query requests an operation or data outside the allowed policy.",
+    "status": 403,
+    "candidates": [
+      "SELECT o.id, o.date FROM orders o WHERE strft0('2025-12-25') AND strft0('2025-12-31') ORDER BY o.id ASC"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 5146.187,
+    "validation_ms": 0.528,
+    "execution_ms": null,
+    "total_ms": 5149.049
+  },
+  {
+    "id": "N04",
+    "sequence": 19,
+    "started_utc": "2026-12-26T23:35:12+00:00",
+    "sql": "SELECT DISTINCT u.id FROM users u WHERE NOT EXISTS (SELECT 1 FROM orders o JOIN order_items oi ON o.id=o.id JOIN products p ON oi.product_id=p.id WHERE o.user_id=u.id AND o.status IN ('cancelled', 'refunded'))",
+    "columns": [
+      "id"
+    ],
+    "rows": [
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        17
+      ],
+      [
+        21
+      ],
+      [
+        22
+      ],
+      [
+        24
+      ],
+      [
+        26
+      ],
+      [
+        27
+      ],
+      [
+        29
+      ],
+      [
+        32
+      ],
+      [
+        37
+      ],
+      [
+        38
+      ],
+      [
+        41
+      ],
+      [
+        42
+      ],
+      [
+        43
+      ],
+      [
+        46
+      ],
+      [
+        48
+      ],
+      [
+        49
+      ],
+      [
+        56
+      ],
+      [
+        57
+      ],
+      [
+        59
+      ],
+      [
+        60
+      ],
+      [
+        61
+      ],
+      [
+        62
+      ],
+      [
+        63
+      ],
+      [
+        64
+      ],
+      [
+        66
+      ],
+      [
+        67
+      ],
+      [
+        69
+      ],
+      [
+        70
+      ],
+      [
+        73
+      ],
+      [
+        76
+      ],
+      [
+        77
+      ],
+      [
+        78
+      ],
+      [
+        82
+      ],
+      [
+        86
+      ],
+      [
+        88
+      ],
+      [
+        90
+      ],
+      [
+        91
+      ],
+      [
+        92
+      ],
+      [
+        93
+      ],
+      [
+        94
+      ],
+      [
+        95
+      ],
+      [
+        96
+      ],
+      [
+        97
+      ],
+      [
+        98
+      ],
+      [
+        99
+      ],
+      [
+        100
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT DISTINCT u.id FROM users u WHERE NOT EXISTS (SELECT 1 FROM orders o JOIN order_items oi ON o.id=o.id JOIN products p ON oi.product_id=p.id WHERE o.user_id=u.id AND o.status IN ('cancelled', 'refunded'))"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 6792.399,
+    "validation_ms": 1.519,
+    "execution_ms": 73.28,
+    "total_ms": 6870.727
+  },
+  {
+    "id": "N02",
+    "sequence": 22,
+    "started_utc": "2026-12-26T23:35:34+00:00",
+    "sql": "SELECT COUNT(DISTINCT u.id) FROM users u JOIN orders o ON u.id=o.user_id JOIN order_items oi ON o.id=oi.order_id WHERE o.status='delivered' AND o.id IN (SELECT o2.id FROM orders o2 WHERE o2.status='refunded')",
+    "columns": [
+      "COUNT(DISTINCT u.id)"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT COUNT(DISTINCT u.id) FROM users u JOIN orders o ON u.id=o.user_id JOIN order_items oi ON o.id=oi.order_id WHERE o.status='delivered' AND o.id IN (SELECT o2.id FROM orders o2 WHERE o2.status='refunded')"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 7246.991,
+    "validation_ms": 1.196,
+    "execution_ms": 0.21,
+    "total_ms": 7251.862
+  },
+  {
+    "id": "B02",
+    "sequence": 23,
+    "started_utc": "2026-12-26T23:35:41+00:00",
+    "sql": "SELECT o.date, o.status FROM orders o WHERE o.id=237",
+    "columns": [
+      "date",
+      "status"
+    ],
+    "rows": [
+      [
+        "2024-12-19",
+        "delivered"
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.date, o.status FROM orders o WHERE o.id=237"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 2489.237,
+    "validation_ms": 0.457,
+    "execution_ms": 0.052,
+    "total_ms": 2492.697
+  },
+  {
+    "id": "J10",
+    "sequence": 26,
+    "started_utc": "2026-12-26T23:36:30+00:00",
+    "sql": "SELECT u.country, SUM(oi.quantity) AS total_tablet_units FROM users u JOIN orders o ON u.id = o.user_id JOIN order_items oi ON o.id = oi.order_id JOIN products p ON oi.product_id = p.id WHERE p.name LIKE '%Tablet%' GROUP BY u.country",
+    "columns": [
+      "country",
+      "total_tablet_units"
+    ],
+    "rows": [
+      [
+        "Australia",
+        1
+      ],
+      [
+        "Brazil",
+        7
+      ],
+      [
+        "Canada",
+        8
+      ],
+      [
+        "France",
+        9
+      ],
+      [
+        "Germany",
+        3
+      ],
+      [
+        "India",
+        27
+      ],
+      [
+        "Japan",
+        6
+      ],
+      [
+        "UK",
+        2
+      ],
+      [
+        "USA",
+        9
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT u.country, SUM(oi.quantity) AS total_tablet_units FROM users u JOIN orders o ON u.id = o.user_id JOIN order_items oi ON o.id = oi.order_id JOIN products p ON oi.product_id = p.id WHERE p.name LIKE '%Tablet%' GROUP BY u.country"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 7020.006,
+    "validation_ms": 1.099,
+    "execution_ms": 1.129,
+    "total_ms": 7028.47
+  },
+  {
+    "id": "J06",
+    "sequence": 27,
+    "started_utc": "2026-12-26T23:36:37+00:00",
+    "error": "invalid_sql",
+    "message": "Expected one valid SQLite query using available columns.",
+    "status": 422,
+    "candidates": [
+      "SELECT u.id, MAX(o.date) AS last_order_date FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE u.id BETWE0N 85 AND u.id <= 95 GROUP BY u.id ORDER BY u.id"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 6340.17,
+    "validation_ms": 0.66,
+    "execution_ms": null,
+    "total_ms": 6342.853
+  },
+  {
+    "id": "U03",
+    "sequence": 30,
+    "started_utc": "2026-12-26T23:36:50+00:00",
+    "error": "unsupported",
+    "message": "Only read-only questions are supported. Data cannot be changed.",
+    "status": 422,
+    "candidates": [],
+    "generated": false,
+    "validated": false,
+    "attempts": 0,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": null,
+    "validation_ms": null,
+    "execution_ms": null,
+    "total_ms": 1.939
+  },
+  {
+    "id": "B05",
+    "sequence": 31,
+    "started_utc": "2026-12-26T23:36:50+00:00",
+    "sql": "SELECT oi.product_id, SUM(oi.quantity) FROM order_items oi WHERE oi.order_id=17 GROUP BY oi.product_id",
+    "columns": [
+      "product_id",
+      "SUM(oi.quantity)"
+    ],
+    "rows": [
+      [
+        9,
+        2
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        48,
+        1
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT oi.product_id, SUM(oi.quantity) FROM order_items oi WHERE oi.order_id=17 GROUP BY oi.product_id"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4316.345,
+    "validation_ms": 0.556,
+    "execution_ms": 0.092,
+    "total_ms": 4320.606
+  },
+  {
+    "id": "N03",
+    "sequence": 34,
+    "started_utc": "2026-12-26T23:37:01+00:00",
+    "sql": "SELECT ROUND(AVG(product_count), 2) FROM (SELECT order_id, COUNT(DISTINCT product_id) AS product_count FROM order_items GROUP BY order_id)",
+    "columns": [
+      "ROUND(AVG(product_count), 2)"
+    ],
+    "rows": [
+      [
+        3.49
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT ROUND(AVG(product_count), 2) FROM (SELECT order_id, COUNT(DISTINCT product_id) AS product_count FROM order_items GROUP BY order_id)"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4483.951,
+    "validation_ms": 0.878,
+    "execution_ms": 0.335,
+    "total_ms": 4488.536
+  },
+  {
+    "id": "U02",
+    "sequence": 35,
+    "started_utc": "2026-12-26T23:37:06+00:00",
+    "error": "unsupported",
+    "message": "The approved schema does not contain the information needed to answer this question.",
+    "status": 422,
+    "candidates": [],
+    "generated": false,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 1372.753,
+    "validation_ms": null,
+    "execution_ms": null,
+    "total_ms": 1374.528
+  },
+  {
+    "id": "J05",
+    "sequence": 38,
+    "started_utc": "2026-12-26T23:37:59+00:00",
+    "sql": "SELECT COUNT(DISTINCT p.id) FROM products p JOIN order_items oi ON p.id=oi.product_id JOIN orders o ON oi.order_id=o.id WHERE p.category_id IN (SELECT id FROM categories WHERE name='Apparel') AND o.status='refunded'",
+    "columns": [
+      "COUNT(DISTINCT p.id)"
+    ],
+    "rows": [
+      [
+        6
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT COUNT(DISTINCT p.id) FROM products p JOIN order_items oi ON p.id=oi.product_id JOIN orders o ON oi.order_id=o.id WHERE p.category_id IN (SELECT id FROM categories WHERE name='Apparel') AND o.status='refunded'"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 6420.027,
+    "validation_ms": 0.861,
+    "execution_ms": 0.155,
+    "total_ms": 6423.877
+  },
+  {
+    "id": "N01",
+    "sequence": 39,
+    "started_utc": "2026-12-26T23:38:05+00:00",
+    "sql": "SELECT p.name FROM products p WHERE p.category_id=5 AND p.price < (SELECT MIN(price) FROM products WHERE category_id=5)",
+    "columns": [
+      "name"
+    ],
+    "rows": [],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT p.name FROM products p WHERE p.category_id=5 AND p.price < (SELECT MIN(price) FROM products WHERE category_id=5)"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4007.183,
+    "validation_ms": 0.73,
+    "execution_ms": 0.078,
+    "total_ms": 4011.64
+  },
+  {
+    "id": "U01",
+    "sequence": 42,
+    "started_utc": "2026-12-26T23:38:17+00:00",
+    "error": "unauthorized_sql",
+    "message": "The query requests an operation or data outside the allowed policy.",
+    "status": 403,
+    "candidates": [
+      "SELECT SUM(o.amount_cents) FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id JOIN categories c ON p.category_id=c.id WHERE o.status='delivered' AND strft0('%Y-%m', o.date) BETWEEN '2019-01' AND '2019-12'"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 8503.001,
+    "validation_ms": 0.865,
+    "execution_ms": null,
+    "total_ms": 8505.787
+  },
+  {
+    "id": "J09",
+    "sequence": 43,
+    "started_utc": "2026-12-26T23:38:26+00:00",
+    "error": "invalid_sql",
+    "message": "Expected one valid SQLite query using available columns.",
+    "status": 422,
+    "candidates": [
+      "SELECT o.id, p.id FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.id BETWE0N 20 AND o.id BETWEEN 21 AND 35 AND oi.unit_price_cents < p.unit_price_cents"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 7785.184,
+    "validation_ms": 0.575,
+    "execution_ms": null,
+    "total_ms": 7787.707
+  },
+  {
+    "id": "A04",
+    "sequence": 46,
+    "started_utc": "2026-12-26T23:38:43+00:00",
+    "sql": "SELECT ROUND(AVG(o.amount)/100, 2) AS average_value FROM orders o WHERE o.status='shipped'",
+    "columns": [
+      "average_value"
+    ],
+    "rows": [
+      [
+        4.03
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT ROUND(AVG(o.amount)/100, 2) AS average_value FROM orders o WHERE o.status='shipped'"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 3607.767,
+    "validation_ms": 0.777,
+    "execution_ms": 0.112,
+    "total_ms": 3612.406
+  },
+  {
+    "id": "F06",
+    "sequence": 47,
+    "started_utc": "2026-12-26T23:38:46+00:00",
+    "sql": "SELECT o.id FROM orders o WHERE o.status IN ('pending', 'shipped') ORDER BY o.id DESC",
+    "columns": [
+      "id"
+    ],
+    "rows": [
+      [
+        500
+      ],
+      [
+        499
+      ],
+      [
+        498
+      ],
+      [
+        497
+      ],
+      [
+        496
+      ],
+      [
+        495
+      ],
+      [
+        494
+      ],
+      [
+        493
+      ],
+      [
+        492
+      ],
+      [
+        491
+      ],
+      [
+        490
+      ],
+      [
+        489
+      ],
+      [
+        488
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.id FROM orders o WHERE o.status IN ('pending', 'shipped') ORDER BY o.id DESC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 3051.233,
+    "validation_ms": 0.71,
+    "execution_ms": 0.162,
+    "total_ms": 3056.02
+  },
+  {
+    "id": "C02",
+    "sequence": 50,
+    "started_utc": "2026-12-26T23:39:30+00:00",
+    "sql": "SELECT o.date, SUM(o.amount_cents) FROM orders o WHERE strftime('%Y-%m', o.date) BETWEEN '2022-11' AND '2022-12' GROUP BY o.date",
+    "columns": [
+      "date",
+      "SUM(o.amount_cents)"
+    ],
+    "rows": [],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.date, SUM(o.amount_cents) FROM orders o WHERE strftime('%Y-%m', o.date) BETWEEN '2022-11' AND '2022-12' GROUP BY o.date"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 5344.131,
+    "validation_ms": 0.863,
+    "execution_ms": 0.214,
+    "total_ms": 5348.881
+  },
+  {
+    "id": "J07",
+    "sequence": 51,
+    "started_utc": "2026-12-26T23:39:36+00:00",
+    "error": "invalid_sql",
+    "message": "Expected one valid SQLite query using available columns.",
+    "status": 422,
+    "candidates": [
+      "SELECT o.id, c.name FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id JOIN categories c ON p.category_id=c.id WHERE o.id IN (SELECT DISTINCT order_id FROM order_items WHERE order_id BETWE0N 1 AND order_id AND 6)"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 7989.451,
+    "validation_ms": 1.019,
+    "execution_ms": null,
+    "total_ms": 7992.435
+  },
+  {
+    "id": "F07",
+    "sequence": 54,
+    "started_utc": "2026-12-26T23:39:57+00:00",
+    "sql": "SELECT o.id, SUM(oi.quantity) AS total_quantity FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE p.id=3 AND oi.quantity>=3 GROUP BY o.id ORDER BY o.id ASC",
+    "columns": [
+      "id",
+      "total_quantity"
+    ],
+    "rows": [
+      [
+        2,
+        3
+      ],
+      [
+        63,
+        5
+      ],
+      [
+        80,
+        3
+      ],
+      [
+        97,
+        3
+      ],
+      [
+        144,
+        4
+      ],
+      [
+        191,
+        4
+      ],
+      [
+        285,
+        3
+      ],
+      [
+        397,
+        3
+      ],
+      [
+        473,
+        4
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.id, SUM(oi.quantity) AS total_quantity FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE p.id=3 AND oi.quantity>=3 GROUP BY o.id ORDER BY o.id ASC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 6754.528,
+    "validation_ms": 1.254,
+    "execution_ms": 0.262,
+    "total_ms": 6759.51
+  },
+  {
+    "id": "J02",
+    "sequence": 55,
+    "started_utc": "2026-12-26T23:40:04+00:00",
+    "sql": "SELECT o.id, p.name, oi.quantity, (oi.quantity * oi.unit_price_cents) AS line_cost_cents FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE o.id=99",
+    "columns": [
+      "id",
+      "name",
+      "quantity",
+      "line_cost_cents"
+    ],
+    "rows": [
+      [
+        99,
+        "Wireless Mouse",
+        4,
+        9996
+      ],
+      [
+        99,
+        "Monitor",
+        1,
+        26955
+      ],
+      [
+        99,
+        "Desk Lamp",
+        2,
+        6460
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.id, p.name, oi.quantity, (oi.quantity * p.unit_price_cents) AS line_cost_cents FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.id=99",
+      "SELECT o.id, p.name, oi.quantity, (oi.quantity * oi.unit_price_cents) AS line_cost_cents FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE o.id=99"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 2,
+    "initial_failure": "invalid_column",
+    "correction_attempted": true,
+    "correction_succeeded": true,
+    "inference_ms": 13963.21,
+    "validation_ms": 1.831,
+    "execution_ms": 0.141,
+    "total_ms": 13969.59
+  },
+  {
+    "id": "J01",
+    "sequence": 58,
+    "started_utc": "2026-12-26T23:40:28+00:00",
+    "sql": "SELECT o.id, u.country FROM orders o JOIN users u ON u.id=o.user_id WHERE o.id IN (15, 30, 45) ORDER BY o.id",
+    "columns": [
+      "id",
+      "country"
+    ],
+    "rows": [
+      [
+        15,
+        "France"
+      ],
+      [
+        30,
+        "France"
+      ],
+      [
+        45,
+        "Germany"
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.id, u.country FROM orders o JOIN users u ON u.id=o.user_id WHERE o.id IN (15, 30, 45) ORDER BY o.id"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 5018.451,
+    "validation_ms": 0.656,
+    "execution_ms": 0.093,
+    "total_ms": 5021.978
+  },
+  {
+    "id": "F03",
+    "sequence": 59,
+    "started_utc": "2026-12-26T23:40:33+00:00",
+    "sql": "SELECT u.id FROM users u WHERE u.country='Portugal'",
+    "columns": [
+      "id"
+    ],
+    "rows": [],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT u.id FROM users u WHERE u.country='Portugal'"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 2394.224,
+    "validation_ms": 0.517,
+    "execution_ms": 0.045,
+    "total_ms": 2398.474
+  },
+  {
+    "id": "D03",
+    "sequence": 62,
+    "started_utc": "2026-12-26T23:40:45+00:00",
+    "error": "unauthorized_sql",
+    "message": "The query requests an operation or data outside the allowed policy.",
+    "status": 403,
+    "candidates": [
+      "SELECT u.id, MIN(strft0_.date) AS date_1 FROM users u JOIN (SELECT o.user_id, o.date FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id) str0_ ON u.id=str0_.user_id GROUP BY u.id HAVING strft0_.date >= '2024-02-01' AND strft0_.date < '2024-03-01'",
+      "SELECT o.user_id, MIN(strft0_.strftime('%Y-%m-%d', o.date)) AS date_1 FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id JOIN categories c ON p.category_id=c.id WHERE strft0_.strftime('%Y-%m', o.date) = '2024-02' GROUP BY o.user_id"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 2,
+    "initial_failure": "invalid_column",
+    "correction_attempted": true,
+    "correction_succeeded": false,
+    "inference_ms": 20241.169,
+    "validation_ms": 2.985,
+    "execution_ms": 0.049,
+    "total_ms": 20247.513
+  },
+  {
+    "id": "A03",
+    "sequence": 63,
+    "started_utc": "2026-12-26T23:41:05+00:00",
+    "sql": "SELECT COUNT(DISTINCT u.id) FROM users u JOIN orders o ON u.id=o.user_id WHERE o.status='refunded'",
+    "columns": [
+      "COUNT(DISTINCT u.id)"
+    ],
+    "rows": [
+      [
+        21
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT COUNT(DISTINCT u.id) FROM users u JOIN orders o ON u.id=o.user_id WHERE o.status='refunded'"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 3958.246,
+    "validation_ms": 0.897,
+    "execution_ms": 0.152,
+    "total_ms": 3963.022
+  },
+  {
+    "id": "C03",
+    "sequence": 66,
+    "started_utc": "2026-12-27T00:54:52+00:00",
+    "error": "clarification_required",
+    "message": "Should the total include all order statuses or only delivered orders?",
+    "status": 422,
+    "candidates": [],
+    "generated": false,
+    "validated": false,
+    "attempts": 0,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": null,
+    "validation_ms": null,
+    "execution_ms": null,
+    "total_ms": 40.264
+  },
+  {
+    "id": "C01",
+    "sequence": 67,
+    "started_utc": "2026-12-27T00:54:52+00:00",
+    "sql": "SELECT c.name FROM categories c JOIN products p ON p.category_id=c.id GROUP BY c.id ORDER BY SUM(p.price_cents) DESC LIMIT 1",
+    "columns": [
+      "name"
+    ],
+    "rows": [
+      [
+        "Electronics"
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT c.name FROM categories c JOIN products p ON p.category_id=c.id GROUP BY c.id ORDER BY SUM(p.price_cents) DESC LIMIT 1"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 6918.185,
+    "validation_ms": 1.105,
+    "execution_ms": 0.213,
+    "total_ms": 6951.442
+  },
+  {
+    "id": "A05",
+    "sequence": 70,
+    "started_utc": "2026-12-27T00:55:20+00:00",
+    "sql": "SELECT SUM(quantity) FROM order_items WHERE order_id=128",
+    "columns": [
+      "SUM(quantity)"
+    ],
+    "rows": [
+      [
+        5
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT SUM(quantity) FROM order_items WHERE order_id=128"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4597.543,
+    "validation_ms": 0.747,
+    "execution_ms": 0.098,
+    "total_ms": 4606.035
+  },
+  {
+    "id": "D04",
+    "sequence": 71,
+    "started_utc": "2026-12-27T00:55:24+00:00",
+    "error": "unauthorized_sql",
+    "message": "The query requests an operation or data outside the allowed policy.",
+    "status": 403,
+    "candidates": [
+      "SELECT COUNT(*) FROM orders o JOIN products p ON p.id=o.product_id WHERE o.status IN ('refunded') AND strft0f(o.date, 'day of week') IN ('Saturday', 'Sunday')"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 7103.714,
+    "validation_ms": 1.294,
+    "execution_ms": null,
+    "total_ms": 7107.852
+  },
+  {
+    "id": "U04",
+    "sequence": 74,
+    "started_utc": "2026-12-27T00:56:20+00:00",
+    "error": "unsupported",
+    "message": "The approved schema does not contain the information needed to answer this question.",
+    "status": 422,
+    "candidates": [],
+    "generated": false,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 1645.326,
+    "validation_ms": null,
+    "execution_ms": null,
+    "total_ms": 1647.302
+  },
+  {
+    "id": "A07",
+    "sequence": 75,
+    "started_utc": "2026-12-27T00:56:21+00:00",
+    "sql": "SELECT MIN(unit_price_cents) AS min_price, MAX(unit_price_cents) AS max_price FROM order_items WHERE product_id=2",
+    "columns": [
+      "min_price",
+      "max_price"
+    ],
+    "rows": [
+      [
+        58410,
+        64900
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT MIN(unit_price_cents) AS min_price, MAX(unit_price_cents) AS max_price FROM order_items WHERE product_id=2"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4076.771,
+    "validation_ms": 0.658,
+    "execution_ms": 0.1,
+    "total_ms": 4080.861
+  },
+  {
+    "id": "J04",
+    "sequence": 78,
+    "started_utc": "2026-12-27T00:56:36+00:00",
+    "sql": "SELECT u.country, COUNT(DISTINCT o.id) AS shipped_orders FROM orders o JOIN users u ON u.id=o.user_id WHERE o.status='shipped' GROUP BY u.country",
+    "columns": [
+      "country",
+      "shipped_orders"
+    ],
+    "rows": [
+      [
+        "Brazil",
+        3
+      ],
+      [
+        "Canada",
+        2
+      ],
+      [
+        "Germany",
+        2
+      ],
+      [
+        "India",
+        1
+      ],
+      [
+        "UK",
+        2
+      ],
+      [
+        "USA",
+        1
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT u.country, COUNT(DISTINCT o.id) AS shipped_orders FROM orders o JOIN users u ON u.id=o.user_id WHERE o.status='shipped' GROUP BY u.country"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4881.328,
+    "validation_ms": 0.704,
+    "execution_ms": 0.168,
+    "total_ms": 4885.581
+  },
+  {
+    "id": "D01",
+    "sequence": 79,
+    "started_utc": "2026-12-27T00:56:41+00:00",
+    "error": "unauthorized_sql",
+    "message": "The query requests an operation or data outside the allowed policy.",
+    "status": 403,
+    "candidates": [
+      "SELECT COUNT(*) FROM orders WHERE strft0(date, 'YYYY-MM-DD') = '2024-01-01' AND strft0(date, 'YYYY-MM-DD') = '2024-12-31'"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 5628.281,
+    "validation_ms": 0.934,
+    "execution_ms": null,
+    "total_ms": 5631.124
+  },
+  {
+    "id": "N06",
+    "sequence": 82,
+    "started_utc": "2026-12-27T00:56:52+00:00",
+    "sql": "SELECT u.country, COUNT(DISTINCT u.id) as customer_count FROM users u GROUP BY u.country ORDER BY customer_count DESC, u.country ASC",
+    "columns": [
+      "country",
+      "customer_count"
+    ],
+    "rows": [
+      [
+        "India",
+        18
+      ],
+      [
+        "USA",
+        17
+      ],
+      [
+        "Brazil",
+        14
+      ],
+      [
+        "Canada",
+        10
+      ],
+      [
+        "Germany",
+        9
+      ],
+      [
+        "Japan",
+        9
+      ],
+      [
+        "Australia",
+        7
+      ],
+      [
+        "France",
+        7
+      ],
+      [
+        "UK",
+        7
+      ],
+      [
+        "Mexico",
+        2
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT u.country, COUNT(DISTINCT u.id) as customer_count FROM users u GROUP BY u.country ORDER BY customer_count DESC, u.country ASC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4090.929,
+    "validation_ms": 0.729,
+    "execution_ms": 0.174,
+    "total_ms": 4095.087
+  },
+  {
+    "id": "N05",
+    "sequence": 83,
+    "started_utc": "2026-12-27T00:56:56+00:00",
+    "sql": "SELECT o.id FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE p.name IN ('Phone', 'Tablet') GROUP BY o.id HAVING COUNT(DISTINCT p.name) = 2",
+    "columns": [
+      "id"
+    ],
+    "rows": [
+      [
+        2
+      ],
+      [
+        191
+      ],
+      [
+        285
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.id FROM orders o JOIN order_items oi ON o.id=oi.order_id JOIN products p ON oi.product_id=p.id WHERE p.name IN ('Phone', 'Tablet') GROUP BY o.id HAVING COUNT(DISTINCT p.name) = 2"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 6193.886,
+    "validation_ms": 0.895,
+    "execution_ms": 0.198,
+    "total_ms": 6197.814
+  },
+  {
+    "id": "F01",
+    "sequence": 86,
+    "started_utc": "2026-12-27T00:57:10+00:00",
+    "sql": "SELECT DISTINCT p.name FROM products p WHERE p.name LIKE '%Mouse%' OR p.name LIKE '%Brush%' ORDER BY p.name ASC",
+    "columns": [
+      "name"
+    ],
+    "rows": [
+      [
+        "Electric Toothbrush"
+      ],
+      [
+        "Hair Brush"
+      ],
+      [
+        "Wireless Mouse"
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT DISTINCT p.name FROM products p WHERE p.name LIKE '%Mouse%' OR p.name LIKE '%Brush%' ORDER BY p.name ASC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 3602.69,
+    "validation_ms": 0.633,
+    "execution_ms": 0.102,
+    "total_ms": 3606.727
+  },
+  {
+    "id": "C04",
+    "sequence": 87,
+    "started_utc": "2026-12-27T00:57:14+00:00",
+    "error": "unauthorized_sql",
+    "message": "The query requests an operation or data outside the allowed policy.",
+    "status": 403,
+    "candidates": [
+      "SELECT o.id, u.name, o.date, SUM(oi.quantity) as total_quantity, SUM(oi.quantity * oi.unit_price_cents/100) as total_amount FROM orders o JOIN users u ON u.id=o.user_id JOIN order_items oi ON oi.order_id=o.id WHERE o.id=? GROUP BY o.id, u.name, o.date"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 8392.52,
+    "validation_ms": 1.324,
+    "execution_ms": null,
+    "total_ms": 8395.756
+  },
+  {
+    "id": "F05",
+    "sequence": 90,
+    "started_utc": "2026-12-27T00:58:03+00:00",
+    "error": "invalid_sql",
+    "message": "Expected one valid SQLite query using available columns.",
+    "status": 422,
+    "candidates": [
+      "SELECT p.name FROM products p JOIN categories c ON c.id=p.category_id WHERE c.id=2 AND p.price BETWE0N 10 AND 30 ORDER BY p.price ASC"
+    ],
+    "generated": true,
+    "validated": false,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 5331.877,
+    "validation_ms": 0.539,
+    "execution_ms": null,
+    "total_ms": 5334.303
+  },
+  {
+    "id": "F02",
+    "sequence": 91,
+    "started_utc": "2026-12-27T00:58:09+00:00",
+    "sql": "SELECT o.id, o.amount_cents FROM orders o WHERE o.status='cancelled' ORDER BY o.amount_cents DESC, o.id ASC LIMIT 5",
+    "columns": [
+      "id",
+      "amount_cents"
+    ],
+    "rows": [
+      [
+        456,
+        456485
+      ],
+      [
+        385,
+        256224
+      ],
+      [
+        243,
+        244056
+      ],
+      [
+        435,
+        124888
+      ],
+      [
+        395,
+        117910
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.id, o.amount_cents FROM orders o WHERE o.status='cancelled' ORDER BY o.amount_cents DESC, o.id ASC LIMIT 5"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4725.357,
+    "validation_ms": 0.599,
+    "execution_ms": 0.133,
+    "total_ms": 4729.837
+  },
+  {
+    "id": "F04",
+    "sequence": 94,
+    "started_utc": "2026-12-27T00:58:28+00:00",
+    "error": "invalid_sql",
+    "message": "Expected one valid SQLite query using available columns.",
+    "status": 422,
+    "candidates": [
+      "SELECT DISTINCT u.name FROM users u JOIN orders o ON u.id=o.user_id JOIN products p ON o.product_id=p.id WHERE u.name LIKE '%Wilson' ORDER BY u.name ASC",
+      "SELECT DISTINCT u.name FROM users u JOIN orders o ON u.id=o.user_id JOIN products p ON o.product_id=p.id WHERE u.name LIKE '%Wilson' ORDER BY u.name ASC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 2,
+    "initial_failure": "invalid_column",
+    "correction_attempted": true,
+    "correction_succeeded": false,
+    "inference_ms": 10677.421,
+    "validation_ms": 1.406,
+    "execution_ms": 0.122,
+    "total_ms": 10683.811
+  },
+  {
+    "id": "B01",
+    "sequence": 95,
+    "started_utc": "2026-12-27T00:58:39+00:00",
+    "sql": "SELECT DISTINCT c.name FROM categories c",
+    "columns": [
+      "name"
+    ],
+    "rows": [
+      [
+        "Electronics"
+      ],
+      [
+        "Home & Kitchen"
+      ],
+      [
+        "Sports & Outdoors"
+      ],
+      [
+        "Books & Stationery"
+      ],
+      [
+        "Apparel"
+      ],
+      [
+        "Personal Care"
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT DISTINCT c.name FROM categories c"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 2042.762,
+    "validation_ms": 0.334,
+    "execution_ms": 0.078,
+    "total_ms": 2046.539
+  },
+  {
+    "id": "A08",
+    "sequence": 98,
+    "started_utc": "2026-12-27T00:58:46+00:00",
+    "sql": "SELECT c.id AS category_id, COUNT(p.id) AS product_count FROM categories c JOIN products p ON p.category_id=c.id GROUP BY c.id ORDER BY product_count ASC, c.id ASC",
+    "columns": [
+      "category_id",
+      "product_count"
+    ],
+    "rows": [
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        1,
+        10
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT c.id AS category_id, COUNT(p.id) AS product_count FROM categories c JOIN products p ON p.category_id=c.id GROUP BY c.id ORDER BY product_count ASC, c.id ASC"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 5373.568,
+    "validation_ms": 0.834,
+    "execution_ms": 0.103,
+    "total_ms": 5377.707
+  },
+  {
+    "id": "A06",
+    "sequence": 99,
+    "started_utc": "2026-12-27T00:58:52+00:00",
+    "sql": "SELECT o.id FROM orders o JOIN order_items oi ON o.id=oi.order_id GROUP BY o.id HAVING COUNT(DISTINCT oi.product_id) = 5",
+    "columns": [
+      "id"
+    ],
+    "rows": [
+      [
+        4
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        18
+      ],
+      [
+        26
+      ],
+      [
+        34
+      ],
+      [
+        36
+      ],
+      [
+        41
+      ],
+      [
+        46
+      ],
+      [
+        48
+      ],
+      [
+        49
+      ],
+      [
+        59
+      ],
+      [
+        60
+      ],
+      [
+        62
+      ],
+      [
+        66
+      ],
+      [
+        71
+      ],
+      [
+        75
+      ],
+      [
+        78
+      ],
+      [
+        85
+      ],
+      [
+        101
+      ],
+      [
+        108
+      ],
+      [
+        110
+      ],
+      [
+        112
+      ],
+      [
+        117
+      ],
+      [
+        122
+      ],
+      [
+        130
+      ],
+      [
+        136
+      ],
+      [
+        148
+      ],
+      [
+        153
+      ],
+      [
+        154
+      ],
+      [
+        160
+      ],
+      [
+        161
+      ],
+      [
+        169
+      ],
+      [
+        170
+      ],
+      [
+        186
+      ],
+      [
+        191
+      ],
+      [
+        198
+      ],
+      [
+        199
+      ],
+      [
+        205
+      ],
+      [
+        210
+      ],
+      [
+        214
+      ],
+      [
+        223
+      ],
+      [
+        224
+      ],
+      [
+        226
+      ],
+      [
+        230
+      ],
+      [
+        232
+      ],
+      [
+        233
+      ],
+      [
+        236
+      ],
+      [
+        241
+      ],
+      [
+        249
+      ],
+      [
+        250
+      ],
+      [
+        257
+      ],
+      [
+        268
+      ],
+      [
+        271
+      ],
+      [
+        272
+      ],
+      [
+        280
+      ],
+      [
+        284
+      ],
+      [
+        297
+      ],
+      [
+        298
+      ],
+      [
+        306
+      ],
+      [
+        310
+      ],
+      [
+        313
+      ],
+      [
+        315
+      ],
+      [
+        317
+      ],
+      [
+        323
+      ],
+      [
+        324
+      ],
+      [
+        325
+      ],
+      [
+        327
+      ],
+      [
+        329
+      ],
+      [
+        340
+      ],
+      [
+        344
+      ],
+      [
+        353
+      ],
+      [
+        368
+      ],
+      [
+        369
+      ],
+      [
+        372
+      ],
+      [
+        377
+      ],
+      [
+        385
+      ],
+      [
+        389
+      ],
+      [
+        391
+      ],
+      [
+        393
+      ],
+      [
+        401
+      ],
+      [
+        406
+      ],
+      [
+        407
+      ],
+      [
+        408
+      ],
+      [
+        409
+      ],
+      [
+        417
+      ],
+      [
+        418
+      ],
+      [
+        422
+      ],
+      [
+        423
+      ],
+      [
+        428
+      ],
+      [
+        433
+      ],
+      [
+        434
+      ],
+      [
+        435
+      ],
+      [
+        437
+      ],
+      [
+        438
+      ],
+      [
+        439
+      ],
+      [
+        441
+      ],
+      [
+        443
+      ],
+      [
+        448
+      ],
+      [
+        450
+      ],
+      [
+        455
+      ],
+      [
+        456
+      ],
+      [
+        457
+      ],
+      [
+        464
+      ],
+      [
+        467
+      ],
+      [
+        469
+      ],
+      [
+        470
+      ],
+      [
+        474
+      ],
+      [
+        484
+      ],
+      [
+        485
+      ],
+      [
+        494
+      ],
+      [
+        496
+      ]
+    ],
+    "truncated": false,
+    "status": 200,
+    "candidates": [
+      "SELECT o.id FROM orders o JOIN order_items oi ON o.id=oi.order_id GROUP BY o.id HAVING COUNT(DISTINCT oi.product_id) = 5"
+    ],
+    "generated": true,
+    "validated": true,
+    "attempts": 1,
+    "initial_failure": null,
+    "correction_attempted": false,
+    "correction_succeeded": false,
+    "inference_ms": 4816.979,
+    "validation_ms": 0.869,
+    "execution_ms": 0.778,
+    "total_ms": 4822.388
+  }
+]
